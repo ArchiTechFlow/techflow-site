@@ -54,7 +54,6 @@ img{max-width:100%;display:block}
 .hero .sub{font-size:clamp(16px,2vw,19px);color:#D3DCEA;margin-top:22px;max-width:52ch}
 .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
 .hero-r .lede{margin-top:0;padding-left:22px;border-left:2px solid var(--accent-ink)}
-.hero-r .actions{padding-left:22px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero-r .lede{margin-top:6px}}
 .btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:600;padding:13px 22px;border-radius:11px;cursor:pointer;border:1px solid transparent;transition:.18s;line-height:1}
 .btn-primary{background:var(--accent-2);color:#fff}.btn-primary:hover{background:#548ae0;transform:translateY(-1px)}
@@ -293,7 +292,7 @@ section.block{padding:70px 0}
 .hero-r .tagline{margin-top:22px}
 .hero-r .actions{margin-top:22px}
 @media(max-width:900px){.hero-r.hr{border-left:none;padding-left:0}.hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}}
-@media(max-width:620px){.tiers a{grid-template-columns:32px 1fr}.tiers .st{grid-column:2;justify-self:start;margin-top:4px}}
+@media(max-width:620px){.hero-r .tagline{gap:16px;letter-spacing:2px;font-size:12px}.hero-r .tagline span:not(:last-child)::after{right:-10px}.tiers a{grid-template-columns:32px 1fr}.tiers .st{grid-column:2;justify-self:start;margin-top:4px}}
 
 /* dark section + operational ecosystem map */
 section.block.dark{background:radial-gradient(1000px 520px at 50% 22%,#1b2a44,var(--navy) 72%);color:#EDF2F9;border-top:1px solid rgba(255,255,255,.06)}
