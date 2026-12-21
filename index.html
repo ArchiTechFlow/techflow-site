@@ -301,7 +301,7 @@ section.block.dark{background:radial-gradient(1000px 520px at 50% 22%,#1b2a44,va
 .opmap{margin-top:36px}
 .opmap+.band{margin-top:44px}
 .op-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.op-head h3{font-size:clamp(20px,3vw,26px);font-weight:700;color:#fff;max-width:34ch;letter-spacing:-.3px}
+.op-head h3{line-height:1.25;font-size:clamp(20px,3vw,26px);font-weight:700;color:#fff;max-width:34ch;letter-spacing:-.3px}
 .op-head p{color:#9FB2CE;margin-top:8px;max-width:66ch;font-size:15px}
 .op-flag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#E6BA70;border:1px solid rgba(230,186,112,.35);padding:4px 9px;border-radius:6px}
 .op-flows{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
@@ -323,6 +323,7 @@ section.block.dark{background:radial-gradient(1000px 520px at 50% 22%,#1b2a44,va
 .op-svg .el.on{fill:#DCE6F5}.op-svg .el.dim{opacity:.18}
 .op-svg .nm{fill:#EDF2F9;font:600 16px var(--sans);text-anchor:middle}
 .op-svg .sb{fill:#8497B5;font:400 12.5px var(--sans);text-anchor:middle}
+.op-svg .nm.l,.op-svg .sb.l{text-anchor:start}
 .op-svg .vis{fill:#6F83A3;font:500 11px var(--mono);letter-spacing:.14em;text-anchor:middle;text-transform:uppercase}
 .op-svg .nd{transition:opacity .4s;outline:none}.op-svg .nd.dim{opacity:.3}
 .op-svg .nd .ring{fill:#0f1a2d;stroke:#8AAFE2;stroke-width:1.2}
@@ -911,7 +912,7 @@ document.getElementById('pmtdemo').addEventListener('click',e=>{
 });
 
 // ---- operational ecosystem map ----
-const MN=[['mgmt',550,65,'a','cn'],['fin',861,152,'a','av'],['exec',939,353,'b','cn'],['docs',725,511,'b','cn'],['pm',375,511,'b','ip'],['eng',161,353,'b','ip'],['proc',239,152,'a','cn']];
+const MN=[['mgmt',550,65,'a','cn'],['fin',861,152,'r','av'],['exec',939,353,'b','cn'],['docs',725,511,'b','cn'],['pm',375,511,'b','ip'],['eng',161,353,'b','ip'],['proc',239,152,'a','cn']];
 const ME=[['e1','M161 353 Q110 240 239 152',172,250,'start'],['e2','M239 152 Q550 215 861 152',550,172,'middle'],['e3','M939 353 Q990 240 861 152',925,236,'end'],['e4','M861 152 Q720 70 550 65',690,116,'middle']];
 const MF={0:{e:['e1','e2','e3','e4'],n:[]},1:{e:['e1','e2'],n:['eng','proc','fin']},2:{e:['e3','e4'],n:['exec','fin','mgmt']},3:{e:['e4'],n:['fin','mgmt']}};
 let mf=0;
@@ -923,7 +924,7 @@ function renderMap(){
   g+=ME.map(e=>`<path class="ed" data-e="${e[0]}" d="${e[1]}"/>`).join('');
   g+=`<circle class="hub" cx="550" cy="300" r="58"/><text class="ht" x="550" y="296">${t('op.h1')}</text><text class="ht" x="550" y="312">${t('op.h2')}</text>`;
   g+=ME.map(e=>lbl(e[2],e[3],t('op.'+e[0]),'el','').replace(/<text class="el"/g,`<text class="el" data-e="${e[0]}" text-anchor="${e[4]}"`)).join('');
-  g+=MN.map(n=>{const[k,x,y,p,st]=n;const ny=p==='a'?y-40:y+32,sy=p==='a'?y-18:y+54;return `<g class="nd s-${st}" data-k="${k}" tabindex="0" role="img" aria-label="${t('op.n.'+k)}"><circle class="glow" cx="${x}" cy="${y}" r="9"/><circle class="ring" cx="${x}" cy="${y}" r="8"/><circle class="dot" cx="${x}" cy="${y}" r="4"/><text class="nm" x="${x}" y="${ny}">${t('op.n.'+k)}</text><text class="sb" x="${x}" y="${sy}">${t('op.s.'+k)}</text></g>`}).join('');
+  g+=MN.map(n=>{const[k,x,y,p,st]=n;const ny=p==='a'?y-40:p==='r'?y-16:y+32,sy=p==='a'?y-18:p==='r'?y+2:y+54,lc=p==='r'?' l':'',tx=p==='r'?x+18:x;return `<g class="nd s-${st}" data-k="${k}" tabindex="0" role="img" aria-label="${t('op.n.'+k)}"><circle class="glow" cx="${x}" cy="${y}" r="9"/><circle class="ring" cx="${x}" cy="${y}" r="8"/><circle class="dot" cx="${x}" cy="${y}" r="4"/><text class="nm${lc}" x="${tx}" y="${ny}">${t('op.n.'+k)}</text><text class="sb${lc}" x="${tx}" y="${sy}">${t('op.s.'+k)}</text></g>`}).join('');
   g+=`<text class="vis" x="550" y="596">${t('op.vis')}</text>`;
   document.getElementById('opSvg').innerHTML=g;
   document.getElementById('opList').innerHTML=`<li class="hubrow" style="border:none">${t('op.h1')} ${t('op.h2')}</li>`+MN.map(n=>`<li class="s-${n[4]}" data-k="${n[0]}"><b>${t('op.n.'+n[0])}</b><small>${t('op.s.'+n[0])}</small></li>`).join('');
