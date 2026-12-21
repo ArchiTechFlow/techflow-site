@@ -51,6 +51,11 @@ img{max-width:100%;display:block}
 .hero h1 .hl{color:var(--accent-ink)}
 .hero .lede{font-size:clamp(16px,2.3vw,20px);color:#B9C4D6;margin-top:20px;max-width:62ch}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .sub{font-size:clamp(16px,2vw,19px);color:#D3DCEA;margin-top:22px;max-width:52ch}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.hero-r .lede{margin-top:0;padding-left:22px;border-left:2px solid var(--accent-ink)}
+.hero-r .actions{padding-left:22px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero-r .lede{margin-top:6px}}
 .btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:600;padding:13px 22px;border-radius:11px;cursor:pointer;border:1px solid transparent;transition:.18s;line-height:1}
 .btn-primary{background:var(--accent-2);color:#fff}.btn-primary:hover{background:#548ae0;transform:translateY(-1px)}
 .btn-ghost{background:rgba(255,255,255,.06);color:#EDF2F9;border-color:rgba(255,255,255,.22)}.btn-ghost:hover{background:rgba(255,255,255,.12)}
@@ -220,11 +225,18 @@ section.block{padding:70px 0}
 <header class="hero" id="top">
   <div class="wrap">
     <span class="eyebrow" data-i18n="hero.eyebrow">An ecosystem of digital tools for construction</span>
-    <h1 data-i18n="hero.h1">Every tool your site runs on. <span class="hl">Built for construction, owned by you.</span></h1>
-    <p class="lede" data-i18n="hero.lede">From a single spreadsheet to a full operating system — one ecosystem that grows with your projects.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#ecosystem" data-i18n="hero.cta1">See the whole ecosystem →</a>
-      <a class="btn btn-ghost" href="#compare" data-i18n="hero.cta2">Why not just spreadsheets?</a>
+    <div class="hero-grid">
+      <div class="hero-l">
+        <h1 data-i18n="hero.h1">Every role in your project, <span class="hl">with the right tool.</span></h1>
+        <p class="sub" data-i18n="hero.sub">We understand how estimating, procurement, contracts, finance and execution connect. We build the tools that make your whole company run as one.</p>
+      </div>
+      <div class="hero-r">
+        <p class="lede" data-i18n="hero.lede">From a single spreadsheet to a full operating system — one ecosystem that grows with your projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#ecosystem" data-i18n="hero.cta1">See the whole ecosystem →</a>
+          <a class="btn btn-ghost" href="#compare" data-i18n="hero.cta2">Why not just spreadsheets?</a>
+        </div>
+      </div>
     </div>
     <div class="trust">
       <div class="t"><div class="n">1</div><div class="l" data-i18n="hero.k1">tool live today</div></div>
@@ -496,7 +508,8 @@ const I18N={
  ro:{
   "nav.eco":"Ecosistem","nav.now":"Disponibil acum","nav.tools":"Unelte","nav.apps":"Aplicații","nav.cmp":"De ce noi","nav.about":"Despre","nav.contact":"Contactează-ne",
   "hero.eyebrow":"Un ecosistem de unelte digitale pentru construcții",
-  "hero.h1":"Toate uneltele pe care merge șantierul. <span class=\"hl\">Construite pentru construcții, ale tale.</span>",
+  "hero.h1":"Fiecare rol din proiectul tău, <span class=\"hl\">cu unealta potrivită.</span>",
+  "hero.sub":"Înțelegem cum se leagă devizul, achizițiile, contractele, finanțele și execuția. Construim uneltele care fac tot fluxul companiei tale să meargă ca unul.",
   "hero.lede":"De la un singur tabel la un sistem de operare complet — un ecosistem care crește odată cu proiectele tale.",
   "hero.cta1":"Vezi tot ecosistemul →","hero.cta2":"De ce nu doar Excel?",
   "hero.k1":"unealtă disponibilă azi","hero.k2":"trepte de produs în ecosistem","hero.k3":"făcut pentru construcții",
