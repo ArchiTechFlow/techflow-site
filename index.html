@@ -67,19 +67,8 @@ img{max-width:100%;display:block}
 .tagline span:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:5px;height:5px;background:var(--accent-ink);border-radius:50%;transform:translateY(-50%)}
 
 /* LADDER */
-.ladder{background:var(--navy-2);border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px}
-.ladder .lh{color:#9FB2CE;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;text-align:center;margin-bottom:22px}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.lstep{background:linear-gradient(180deg,#223048,#1a2535);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:18px 16px;color:#EDF2F9;position:relative;transition:.2s}
-.lstep:hover{transform:translateY(-3px);border-color:rgba(138,175,226,.4)}
-.lstep .n{font-family:var(--mono);font-size:12px;color:var(--accent-ink);font-weight:600}
-.lstep h4{font-size:15px;font-weight:700;margin:8px 0 5px;letter-spacing:-.2px}
-.lstep p{font-size:12.5px;color:#9FB2CE;line-height:1.45}
-.lstep .st{display:inline-block;margin-top:9px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 7px;border-radius:5px}
 .st.now{background:var(--good);color:#fff;border:1px solid transparent}
 .st.soon{background:rgba(230,186,112,.16);color:#E6BA70;border:1px solid rgba(230,186,112,.3)}
-.lstep .grow{position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:#56688a;font-size:16px;z-index:3}
-.lstep:last-child .grow{display:none}
 
 /* SECTION */
 section.block{padding:70px 0}
@@ -172,8 +161,7 @@ section.block{padding:70px 0}
 .reveal.in{opacity:1;transform:none}
 
 @media(max-width:860px){
-  .g3{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.lstep .grow{display:none}
-  .flagship{grid-template-columns:minmax(0,1fr)}.flagship .right{min-height:260px;order:-1}
+  .g3{grid-template-columns:repeat(2,1fr)}  .flagship{grid-template-columns:minmax(0,1fr)}.flagship .right{min-height:260px;order:-1}
   .about{grid-template-columns:1fr}
 }
 @media(max-width:620px){
@@ -182,49 +170,13 @@ section.block{padding:70px 0}
   .nav .links.open{display:flex}
   .nav .links a{padding:12px;font-size:15px}.lang{margin:4px 0 0;align-self:flex-start}
   .menu-btn{display:block;margin-left:auto}
-  .g2,.g3,.steps{grid-template-columns:1fr}
+  .g2,.g3{grid-template-columns:1fr}
   section.block{padding:52px 0}.hero{padding:54px 0 58px}
   .band,.flagship .left{padding:28px}.flagship{border-radius:16px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 
 /* ===== ITERATION 2 ===== */
-.hero-grid{grid-template-columns:1.05fr 1fr;align-items:stretch;gap:44px}.hero-r{display:flex}.hero-r .eco{flex:1;display:flex;flex-direction:column}.eco-map{flex:1;min-height:196px}
-.hero-l .lede{margin-top:24px;padding-left:22px;border-left:2px solid var(--accent-ink);max-width:52ch}
-.hero-l .actions{margin-top:26px}
-.eco{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.eco-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.eco-t{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#D3DCEA}
-.eco-c{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#E6BA70;border:1px solid rgba(230,186,112,.4);background:rgba(230,186,112,.12);padding:3px 8px;border-radius:6px}
-.eco-map{position:relative;margin:12px 0}
-.eco-map svg{position:absolute;inset:0;width:100%;height:100%}
-.eco-map line{stroke:rgba(138,175,226,.3);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:4 4;transition:.3s}
-.eco-map line.on{stroke:#8AAFE2;stroke-width:2;animation:dash 1s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-16}}
-.eco-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);border:1px solid var(--accent-ink);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:700;color:#fff;line-height:1.2;padding:8px;box-shadow:0 0 0 8px rgba(63,120,204,.16)}
-.en{position:absolute;background:#1a2535;border:1px solid rgba(255,255,255,.16);color:#B9C4D6;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:600;transition:.3s}
-.en.on{border-color:var(--accent-ink);background:#26406b;color:#fff;box-shadow:0 0 0 3px rgba(138,175,226,.2)}
-.n1{left:0;top:2%}.n2{right:0;top:2%}.n3{left:0;bottom:2%}.n4{right:0;bottom:2%}
-.eco-ev{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.22);border-radius:10px;padding:10px 12px;font-size:13px;color:#D3DCEA;min-height:44px}
-.dotp{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#56d28f;animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(86,210,143,.6)}100%{box-shadow:0 0 0 9px rgba(86,210,143,0)}}
-.eco-prog{display:flex;gap:6px;margin-top:12px}
-.eco-prog i{flex:1;font-style:normal;text-align:center;font-size:11px;padding:7px 3px;border-radius:8px;background:rgba(255,255,255,.05);color:#9FB2CE;border:1px solid rgba(255,255,255,.08);transition:.3s}
-.eco-prog i.on{background:rgba(63,120,204,.35);color:#fff;border-color:var(--accent-ink)}
-.eco-tools{list-style:none;margin-top:12px;display:grid;gap:6px}
-.eco-tools li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#D3DCEA;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.04)}
-.eco-tools .st{margin:0}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
-@media(max-width:620px){.eco-prog i{font-size:10px}}
-
-/* ladder + cards: aligned status */
-.lstep{display:flex;flex-direction:column}
-.lstep .top{display:flex;justify-content:space-between;align-items:center;min-height:22px}
-.lstep .st{margin-top:0}
-.card{display:flex;flex-direction:column}
-.card .arrow{margin-top:auto;padding-top:14px}
-.card .arrow:hover{text-decoration:underline}
-.card .pv{margin-top:14px}
 
 /* products vs industries */
 .pvi{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
@@ -314,46 +266,6 @@ section.block{padding:70px 0}
 .lp label{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:12.5px;cursor:pointer}
 .ppc{height:8px;border-radius:4px;background:#e3e9f1;overflow:hidden;margin-top:8px}.ppc span{display:block;height:100%;background:var(--good);transition:.25s}
 
-/* ecosystem diagram */
-.ecodia{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:30px;margin-top:34px;box-shadow:var(--shadow-lg)}
-.ed-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
-.ed-top h3{font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:-.3px;max-width:30ch}
-.ed-top p{color:var(--ink2);margin-top:8px;max-width:64ch;font-size:15px}
-.ecodia .demo-flag{background:#FBF2E3;color:var(--warn);border-color:#ecd8ad}
-.ed-lv{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
-.ed-lv button{font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:9px;border:1px solid var(--ln2);background:#fff;color:var(--ink2);cursor:pointer;transition:.15s}
-.ed-lv button:hover{border-color:var(--accent-2)}
-.ed-lv button[aria-pressed=true]{background:var(--navy-3);color:#fff;border-color:var(--navy-3)}
-.ed-desc{margin-top:12px;font-size:14.5px;color:var(--ink2);min-height:44px;max-width:80ch}
-.ed-map{position:relative;height:430px;margin-top:10px;background:radial-gradient(500px 260px at 50% 50%,#EAF1FA,transparent 70%)}
-.ed-map svg{position:absolute;inset:0;width:100%;height:100%}
-.ed-map line{stroke:var(--ln2);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:5 5;transition:.3s}
-.ed-map line.on{stroke:var(--accent-2);stroke-width:2.5;stroke-dasharray:none}
-.ed-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:linear-gradient(160deg,var(--accent),var(--navy-3));color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px;line-height:1.25;padding:16px;box-shadow:0 0 0 10px rgba(44,90,158,.12),var(--shadow-lg);transition:.3s}
-.ed-hub.os{box-shadow:0 0 0 10px rgba(44,90,158,.2),0 0 0 22px rgba(44,90,158,.08),var(--shadow-lg)}
-.edn{position:absolute;width:176px;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink3);opacity:.6;transition:.3s}
-.edn.on{opacity:1;color:var(--ink);border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(63,120,204,.15),var(--shadow)}
-.edn.s-av{border-left:4px solid var(--good)}.edn.s-ip{border-left:4px solid #E6BA70}.edn.s-cn{border-style:dashed;border-color:var(--ln2)}
-.edn.hl{opacity:1;background:#EAF1FA;border-color:var(--accent);box-shadow:0 0 0 4px rgba(44,90,158,.25)}
-.ed-fl{margin-top:20px;display:grid;gap:10px}
-.ed-fl h5{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3)}
-.ed-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;text-align:left;font:inherit;border:1px solid var(--ln);background:#fff;border-radius:11px;padding:10px 12px;cursor:pointer;transition:.15s}
-.ed-flow:hover{border-color:var(--accent-2)}
-.ed-flow[aria-pressed=true]{border-color:var(--accent);background:#F3F8FD}
-.ed-flow b{font-size:12px;color:var(--accent);margin-right:6px;flex:0 0 100%}
-.ed-flow span.c{font-size:12.5px;font-weight:600;background:var(--soft);color:var(--accent);padding:4px 9px;border-radius:7px}
-.ed-flow span.a{color:var(--ink3);font-size:13px}
-.ed-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:12px}.ed-leg i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle;background:#fff;border:1px solid var(--ln2)}.ed-leg .a i{border-left:4px solid var(--good)}.ed-leg .p i{border-left:4px solid #E6BA70}.ed-leg .c i{border-style:dashed}
-.ed-note{margin-top:16px;font-size:13.5px;color:var(--ink2)}
-.ecodia+.band{margin-top:22px}
-@media(max-width:760px){
-  .ecodia{padding:20px 16px}
-  .ed-map{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none}
-  .ed-map svg{display:none}
-  .ed-hub{position:static;transform:none;grid-column:1/-1;width:auto;height:auto;border-radius:12px;padding:14px}
-  .edn{position:static;transform:none;width:auto}
-}
-
 /* contact: three clear actions */
 .ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
 .ct-card{display:flex;flex-direction:column;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;transition:.16s}
@@ -363,6 +275,81 @@ section.block{padding:70px 0}
 .ct-card .go{margin-top:auto;padding-top:16px;font-size:13px;font-weight:600;color:var(--accent-ink)}
 .contact .links{margin-top:22px}
 @media(max-width:860px){.ct-grid{grid-template-columns:1fr}}
+
+/* ===== V23 ===== */
+.hero-grid{grid-template-columns:1.05fr 1fr;align-items:start;gap:56px}
+.hero-r.hr{border-left:1px solid rgba(255,255,255,.1);padding-left:40px}
+.hero-r .lede{margin:0;padding:0;border:none;font-size:clamp(17px,1.9vw,20px);color:#D3DCEA;max-width:40ch}
+.tiers{list-style:none;margin:24px 0 0;position:relative}
+.tiers::before{content:"";position:absolute;left:15px;top:28px;bottom:28px;width:1px;background:linear-gradient(rgba(138,175,226,.55),rgba(138,175,226,.12))}
+.tiers a{display:grid;grid-template-columns:32px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);transition:.2s}
+.tiers li:last-child a{border-bottom:none}
+.tiers a:hover{background:linear-gradient(90deg,rgba(138,175,226,.08),transparent)}
+.tn{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;border:1px solid rgba(138,175,226,.4);background:var(--navy);display:flex;align-items:center;justify-content:center;font:600 11.5px var(--mono);color:var(--accent-ink)}
+.tiers li:last-child .tn{border-color:var(--accent-ink);box-shadow:0 0 14px rgba(138,175,226,.45)}
+.tt b{display:block;font-size:15.5px;font-weight:700;color:#fff;letter-spacing:-.1px}
+.tt small{display:block;font-size:12.5px;color:#9FB2CE;line-height:1.4;margin-top:2px}
+.tiers .st{margin:0;white-space:nowrap}
+.hero-r .tagline{margin-top:22px}
+.hero-r .actions{margin-top:22px}
+@media(max-width:900px){.hero-r.hr{border-left:none;padding-left:0}.hero-grid{gap:34px}}
+@media(max-width:620px){.tiers a{grid-template-columns:32px 1fr}.tiers .st{grid-column:2;justify-self:start;margin-top:4px}}
+
+/* dark section + operational ecosystem map */
+section.block.dark{background:radial-gradient(1000px 520px at 50% 22%,#1b2a44,var(--navy) 72%);color:#EDF2F9;border-top:1px solid rgba(255,255,255,.06)}
+.dark .khead h2{color:#fff}.dark .khead p{color:#B9C4D6}.dark .kstep{background:rgba(138,175,226,.12);color:var(--accent-ink)}
+.dark .band{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.opmap{margin-top:36px}
+.opmap+.band{margin-top:44px}
+.op-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.op-head h3{font-size:clamp(20px,3vw,26px);font-weight:700;color:#fff;max-width:34ch;letter-spacing:-.3px}
+.op-head p{color:#9FB2CE;margin-top:8px;max-width:66ch;font-size:15px}
+.op-flag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#E6BA70;border:1px solid rgba(230,186,112,.35);padding:4px 9px;border-radius:6px}
+.op-flows{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.op-flows button{font:inherit;font-size:13px;font-weight:600;color:#B9C4D6;background:none;border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:999px;cursor:pointer;transition:.2s}
+.op-flows button:hover{border-color:var(--accent-ink);color:#fff}
+.op-flows button[aria-pressed=true]{color:#fff;border-color:var(--accent-ink);background:rgba(138,175,226,.12)}
+.op-chain{min-height:46px;margin-top:12px;color:#9FB2CE;font:500 13px/1.5 var(--mono)}
+.op-svg{display:block;width:100%;height:auto;margin-top:4px}
+.op-list{display:none;list-style:none;margin-top:10px}
+.op-svg .rg{fill:none;stroke:rgba(138,175,226,.2);stroke-dasharray:2 7}
+.op-svg .rg2{fill:none;stroke:rgba(138,175,226,.14)}
+.op-svg .hub{fill:#13213a;stroke:#8AAFE2;stroke-width:1.2}
+.op-svg .ht{fill:#EDF2F9;font:700 11.5px var(--sans);letter-spacing:.1em;text-anchor:middle}
+.op-svg .rad{stroke:rgba(138,175,226,.2);stroke-width:1;transition:.3s}
+.op-svg .rad.hot{stroke:rgba(138,175,226,.65)}.op-svg .rad.dim{opacity:.25}
+.op-svg .ed{fill:none;stroke:rgba(138,175,226,.5);stroke-width:1.3;transition:opacity .4s,stroke .4s}
+.op-svg .ed.on{stroke:#C9DBF5;stroke-width:2}.op-svg .ed.dim{opacity:.14}
+.op-svg .el{fill:#8497B5;font:500 11.5px var(--mono);transition:.4s}
+.op-svg .el.on{fill:#DCE6F5}.op-svg .el.dim{opacity:.18}
+.op-svg .nm{fill:#EDF2F9;font:600 16px var(--sans);text-anchor:middle}
+.op-svg .sb{fill:#8497B5;font:400 12.5px var(--sans);text-anchor:middle}
+.op-svg .vis{fill:#6F83A3;font:500 11px var(--mono);letter-spacing:.14em;text-anchor:middle;text-transform:uppercase}
+.op-svg .nd{transition:opacity .4s;outline:none}.op-svg .nd.dim{opacity:.3}
+.op-svg .nd .ring{fill:#0f1a2d;stroke:#8AAFE2;stroke-width:1.2}
+.op-svg .nd .dot{fill:#8AAFE2}
+.op-svg .nd .glow{fill:#8AAFE2;opacity:0;filter:url(#opb)}
+.op-svg .nd.s-av .glow{opacity:.4}
+.op-svg .nd.s-ip .ring{stroke:#E6BA70}.op-svg .nd.s-ip .dot{fill:#E6BA70}
+.op-svg .nd.s-cn .ring{stroke:#7F93B2;stroke-dasharray:2 2}.op-svg .nd.s-cn .dot{fill:none}
+.op-svg .nd:hover .glow,.op-svg .nd:focus .glow,.op-svg .nd.on .glow{opacity:.6}
+.op-svg .nd:hover .nm,.op-svg .nd:focus .nm{fill:#fff}
+.op-leg{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#9FB2CE;margin-top:14px}
+.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lg.a{background:#8AAFE2;box-shadow:0 0 8px #8AAFE2}.lg.p{background:#E6BA70}.lg.c{border:1px dashed #7F93B2}
+.op-note{margin-top:12px;font-size:13.5px;color:#8497B5;max-width:90ch}
+.op-list .hubrow{font:700 12px var(--sans);letter-spacing:.12em;color:#EDF2F9;padding:12px 0 12px 44px;position:relative}
+.op-list li{position:relative;padding:10px 0 10px 44px;border-top:1px solid rgba(255,255,255,.07);transition:opacity .4s}
+.op-list li.dim{opacity:.3}
+.op-list li::before{content:"";position:absolute;left:7px;top:17px;width:11px;height:11px;border-radius:50%;border:1.5px solid #8AAFE2;background:#0f1a2d}
+.op-list li.s-av::before{background:#8AAFE2;box-shadow:0 0 8px #8AAFE2}
+.op-list li.s-ip::before{border-color:#E6BA70;background:#E6BA70}
+.op-list li.s-cn::before{border:1.5px dashed #7F93B2}
+.op-list li.on::before{box-shadow:0 0 10px #8AAFE2}
+.op-list::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(138,175,226,.3)}
+.op-list{position:relative}
+.op-list b{display:block;font-size:15.5px;font-weight:600;color:#fff}.op-list small{display:block;font-size:12.5px;color:#8497B5}
+@media(max-width:899px){.op-svg{display:none}.op-list{display:block}}
 </style>
 </head>
 <body>
@@ -372,7 +359,7 @@ section.block{padding:70px 0}
     <a class="brand" href="#top"><img src="assets/logo-square.png" alt="TechFlow"> TECHFLOW</a>
     <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nv').classList.toggle('open')">☰</button>
     <div class="links" id="nv">
-      <a href="#ecosystem" data-i18n="nav.eco">Ecosystem</a>
+      <a href="#custom" data-i18n="nav.eco">Ecosystem</a>
       <a href="#now" data-i18n="nav.now">Available now</a>
       <a href="#tools" data-i18n="nav.tools">Tools</a>
       <a href="#apps" data-i18n="nav.apps">Apps</a>
@@ -392,29 +379,20 @@ section.block{padding:70px 0}
         <h1 data-i18n="hero.h1">Your projects. <span class="hl">Connected. Controlled. Optimized.</span></h1>
         <p class="sub" data-i18n="hero.sub">We design and build digital tools, financial models, automated workflows and interactive dashboards that connect every role and department involved in your projects.</p>
         <p class="sub" data-i18n="hero.sub2">From budgeting, cost control and financial reporting to engineering, execution and project management — we give your teams the tools to work smarter, stay connected and maintain control at every stage.</p>
-        <p class="lede" data-i18n="hero.lede">From a single spreadsheet to a full operating system — one ecosystem that grows with your projects.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#ecosystem" data-i18n="hero.cta1">See the whole ecosystem →</a>
-          <a class="btn btn-ghost" href="#compare" data-i18n="hero.cta2">Why not just spreadsheets?</a>
-        </div>
       </div>
-      <div class="hero-r">
-        <div class="eco" id="eco">
-          <div class="eco-top"><span class="eco-t" data-i18n="eco.t">Ecosystem in action</span><span class="eco-c" data-i18n="eco.c">Concept</span></div>
-          <div class="eco-map" aria-hidden="true">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line data-n="1" x1="50" y1="50" x2="14" y2="12"/><line data-n="2" x1="50" y1="50" x2="86" y2="12"/><line data-n="3" x1="50" y1="50" x2="14" y2="88"/><line data-n="4" x1="50" y1="50" x2="86" y2="88"/></svg>
-            <div class="eco-hub" data-i18n="eco.hub">Project data</div>
-            <span class="en n1" data-n="1" data-i18n="eco.n1">Finance</span><span class="en n2" data-n="2" data-i18n="eco.n2">Procurement</span>
-            <span class="en n3" data-n="3" data-i18n="eco.n3">Execution</span><span class="en n4" data-n="4" data-i18n="eco.n4">Management</span>
-          </div>
-          <div class="eco-ev"><span class="dotp"></span><span id="ecoEv"></span></div>
-          <div class="eco-prog" id="ecoProg"><i data-i18n="eco.s1">1 tool</i><i data-i18n="eco.s2">Connected tools</i><i data-i18n="eco.s3">Integrated app</i><i data-i18n="eco.s4">Custom system</i></div>
-          <ul class="eco-tools">
-            <li><span>Project Money Tracker</span><span class="st now" data-i18n="st.now">Available now</span></li>
-            <li><span data-i18n="tool.c2t">Quick estimate calculator</span><span class="st soon" data-i18n="st.prog">In progress</span></li>
-            <li><span data-i18n="mod.m1t">Gantt chart</span><span class="st soon" data-i18n="st.build">Building</span></li>
-            <li><span data-i18n="lad.5t">Custom systems</span><span class="st soon" data-i18n="st.req">On request</span></li>
-          </ul>
+      <div class="hero-r hr" id="ecosystem">
+        <p class="lede" data-i18n="hero.lede">From a single spreadsheet to a full operating system — one ecosystem that grows with your projects.</p>
+        <ol class="tiers">
+          <li><a href="#now"><span class="tn">01</span><span class="tt"><b data-i18n="lad.1t">Spreadsheets</b><small data-i18n="lad.1p">Excel & Sheets packs that run your project's numbers.</small></span><span class="st now" data-i18n="st.now">Available now</span></a></li>
+          <li><a href="#tools"><span class="tn">02</span><span class="tt"><b data-i18n="lad.2t">Buy-once tools</b><small data-i18n="lad.2p">Single-file calculators & dashboards you own forever.</small></span><span class="st soon" data-i18n="st.prog">In progress</span></a></li>
+          <li><a href="#apps"><span class="tn">03</span><span class="tt"><b data-i18n="lad.3t">Standalone apps</b><small data-i18n="lad.3p">Complete apps that cover a whole domain, end to end.</small></span><span class="st soon" data-i18n="st.build">Building</span></a></li>
+          <li><a href="#modules"><span class="tn">04</span><span class="tt"><b data-i18n="lad.4t">Management modules</b><small data-i18n="lad.4p">Gantt, schedules, balance line — each one its own app.</small></span><span class="st soon" data-i18n="st.build">Building</span></a></li>
+          <li><a href="#custom"><span class="tn">05</span><span class="tt"><b data-i18n="lad.5t">Custom systems</b><small data-i18n="lad.5p">A full system built around how your business runs.</small></span><span class="st soon" data-i18n="st.req">On request</span></a></li>
+        </ol>
+        <div class="tagline"><span data-i18n="hero.t1">BUILD</span><span data-i18n="hero.t2">FLOW</span><span data-i18n="hero.t3">GROW</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#custom" data-i18n="hero.cta1">See the whole ecosystem →</a>
+          <a class="btn btn-ghost" href="#compare" data-i18n="hero.cta2">Why not just spreadsheets?</a>
         </div>
       </div>
     </div>
@@ -423,22 +401,9 @@ section.block{padding:70px 0}
       <div class="t"><div class="n">5</div><div class="l" data-i18n="hero.k2">product tiers in the ecosystem</div></div>
       <div class="t"><div class="n">RO·EN</div><div class="l" data-i18n="hero.k3">available in two languages</div></div>
     </div>
-    <div class="tagline"><span data-i18n="hero.t1">BUILD</span><span data-i18n="hero.t2">FLOW</span><span data-i18n="hero.t3">GROW</span></div>
   </div>
 </header>
 
-<section class="ladder" id="ecosystem">
-  <div class="wrap">
-    <div class="lh" data-i18n="lad.h">The ladder — from a single tool to your whole business</div>
-    <div class="steps">
-      <a class="lstep" href="#now"><div class="top"><span class="n">01</span><span class="st now" data-i18n="st.now">Available now</span></div><h4 data-i18n="lad.1t">Spreadsheets</h4><p data-i18n="lad.1p">Excel & Sheets packs that run your project's numbers.</p><span class="grow">→</span></a>
-      <a class="lstep" href="#tools"><div class="top"><span class="n">02</span><span class="st soon" data-i18n="st.prog">In progress</span></div><h4 data-i18n="lad.2t">Buy-once tools</h4><p data-i18n="lad.2p">Single-file calculators & dashboards you own forever.</p><span class="grow">→</span></a>
-      <a class="lstep" href="#apps"><div class="top"><span class="n">03</span><span class="st soon" data-i18n="st.build">Building</span></div><h4 data-i18n="lad.3t">Standalone apps</h4><p data-i18n="lad.3p">Complete apps that cover a whole domain, end to end.</p><span class="grow">→</span></a>
-      <a class="lstep" href="#modules"><div class="top"><span class="n">04</span><span class="st soon" data-i18n="st.build">Building</span></div><h4 data-i18n="lad.4t">Management modules</h4><p data-i18n="lad.4p">Gantt, schedules, balance line — each one its own app.</p><span class="grow">→</span></a>
-      <a class="lstep" href="#custom"><div class="top"><span class="n">05</span><span class="st soon" data-i18n="st.req">On request</span></div><h4 data-i18n="lad.5t">Custom systems</h4><p data-i18n="lad.5p">A full system built around how your business runs.</p></a>
-    </div>
-  </div>
-</section>
 
 <section class="block" id="now">
   <div class="wrap">
@@ -660,20 +625,20 @@ section.block{padding:70px 0}
   </div>
 </section>
 
-<section class="block" id="custom">
+<section class="block dark" id="custom">
   <div class="wrap">
     <div class="khead reveal">
       <span class="kstep" data-i18n="cust.step">05 · THE TOP · CUSTOM SYSTEMS</span>
       <h2 data-i18n="cust.h">Your business ecosystem, built to measure.</h2>
     </div>
-    <div class="ecodia reveal" id="ecodia">
-      <div class="ed-top"><div><h3 data-i18n="ed.h">One central data structure. Only the modules you need.</h3><p data-i18n="ed.p">Each team works in its own tool; what one records reaches the others through shared project data. Pick a level to see how the combination changes.</p></div><span class="demo-flag" data-i18n="ed.flag">Concept · not all modules exist today</span></div>
-      <div class="ed-lv" id="edLv" role="group" aria-label="Level"></div>
-      <p class="ed-desc" id="edDesc" aria-live="polite"></p>
-      <div class="ed-map" id="edMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line data-k="mgmt" x1="50" y1="50" x2="50" y2="9"/><line data-k="fin" x1="50" y1="50" x2="17" y2="17"/><line data-k="pm" x1="50" y1="50" x2="83" y2="17"/><line data-k="eng" x1="50" y1="50" x2="14" y2="52"/><line data-k="exec" x1="50" y1="50" x2="86" y2="52"/><line data-k="proc" x1="50" y1="50" x2="25" y2="89"/><line data-k="docs" x1="50" y1="50" x2="75" y2="89"/></svg><div class="ed-hub" id="edHub" data-i18n="ed.hub">Central project & business data</div><div class="edn s-cn" data-k="mgmt" style="left:50%;top:9%" data-i18n="ed.n.mgmt"></div><div class="edn s-av" data-k="fin" style="left:17%;top:17%" data-i18n="ed.n.fin"></div><div class="edn s-ip" data-k="pm" style="left:83%;top:17%" data-i18n="ed.n.pm"></div><div class="edn s-ip" data-k="eng" style="left:14%;top:52%" data-i18n="ed.n.eng"></div><div class="edn s-cn" data-k="exec" style="left:86%;top:52%" data-i18n="ed.n.exec"></div><div class="edn s-cn" data-k="proc" style="left:25%;top:89%" data-i18n="ed.n.proc"></div><div class="edn s-cn" data-k="docs" style="left:75%;top:89%" data-i18n="ed.n.docs"></div></div>
-      <div class="ed-leg"><span class="a"><i></i><b data-i18n="ed.la">Available</b></span><span class="p"><i></i><b data-i18n="ed.lp">In progress</b></span><span class="c"><i></i><b data-i18n="ed.lc">Concept</b></span></div>
-      <div class="ed-fl"><h5 data-i18n="ed.fl">Click a flow to highlight the areas it touches</h5><div id="edFlows"></div></div>
-      <p class="ed-note" data-i18n="ed.note">Not every client needs every module. TechFlow identifies the need and proposes the right combination. The areas shown are what we design for; they do not all exist yet and are not all integrated today.</p>
+    <div class="opmap reveal" id="opmap">
+      <div class="op-head"><div><h3 data-i18n="op.h">One shared architecture. Every area keeps its own tools.</h3><p data-i18n="op.p">Each area has its own tools and responsibilities; information moves between them through shared project and business data.</p></div><span class="op-flag" data-i18n="op.flag">Concept · not all modules exist today</span></div>
+      <div class="op-flows" id="opFlows" role="group" aria-label="Flows"></div>
+      <p class="op-chain" id="opChain" aria-live="polite"></p>
+      <svg class="op-svg" id="opSvg" viewBox="0 0 1100 620" role="group" aria-label="Operational ecosystem map"></svg>
+      <ul class="op-list" id="opList"></ul>
+      <div class="op-leg"><span><i class="lg a"></i><span data-i18n="op.la">Available (Finance: Project Money Tracker)</span></span><span><i class="lg p"></i><span data-i18n="op.lp">In progress</span></span><span><i class="lg c"></i><span data-i18n="op.lc">Concept, not available</span></span></div>
+      <p class="op-note" data-i18n="op.note">Not every client needs every area. TechFlow identifies the need and proposes the right combination. The areas shown are what we design for; they do not all exist yet and are not all integrated today.</p>
     </div>
     <div class="band reveal">
       <h3 data-i18n="cust.bh">When off-the-shelf tools aren't enough, we build the system that runs your company.</h3>
@@ -844,13 +809,6 @@ const D={
  'd.fp.s':['Sales contract','Contract de vânzare'],'d.fp.e':['Forecast cost at completion','Cost estimat la final'],'d.fp.pr':['Forecast profit','Profit estimat'],'d.fp.mg':['Margin','Marjă'],
  'd.f.s':['Value of the signed sale contract.','Valoarea contractului de vânzare semnat.'],'d.f.e':['Actual cost plus the forecast of what remains.','Costul efectiv plus estimarea a ce a mai rămas.'],'d.f.pr':['Sales contract − forecast cost.','Contract de vânzare − cost estimat.'],'d.f.mg':['Forecast profit ÷ sales contract.','Profit estimat ÷ contract de vânzare.'],
  'd.all.p':['Project','Proiect'],'d.all.b':['Estimate','Estimare'],'d.all.a':['Actual','Efectiv'],'d.all.n':['Net cash','Net cash'],'d.all.pr':['Forecast profit','Profit estimat'],'d.all.u':['Estimate used','Estimare folosită'],'d.all.tot':['Portfolio total','Total portofoliu'],'d.all.open':['Open this project →','Deschide proiectul →'],
- 'eco.t':['Ecosystem in action','Ecosistemul în acțiune'],'eco.c':['Concept','Concept'],'eco.hub':['Project data','Datele proiectului'],
- 'eco.n1':['Finance','Finanțe'],'eco.n2':['Procurement','Achiziții'],'eco.n3':['Execution','Execuție'],'eco.n4':['Management','Management'],
- 'eco.s1':['1 tool','O unealtă'],'eco.s2':['Connected tools','Unelte conectate'],'eco.s3':['Integrated app','Aplicație integrată'],'eco.s4':['Custom system','Sistem custom'],
- 'eco.e1':['One tool: a project’s money, calculated','O unealtă: banii unui proiect, calculați'],
- 'eco.e2':['Purchase order → budget control updated','Comandă de achiziție → controlul bugetului actualizat'],
- 'eco.e3':['Invoice approved → cashflow and dashboard updated','Factură aprobată → cashflow și dashboard actualizate'],
- 'eco.e4':['Site progress update → progress report','Update de execuție → raport de progres'],
  'card.ask':['Ask for a preview →','Cere o previzualizare →'],'card.talk':['Talk to us →','Vorbește cu noi →'],
  'pv.lab':['Concept · fictional data · not available','Concept · date fictive · indisponibil'],
  'pv.e1':['Concrete (m³)','Beton (m³)'],'pv.e2':['Rebar (kg)','Armătură (kg)'],'pv.e3':['Formwork (m²)','Cofraj (m²)'],'pv.e4':['Estimate (EUR)','Deviz (EUR)'],'pv.e5':['Quote, +12% margin','Ofertă, +12% marjă'],
@@ -866,24 +824,22 @@ const D={
  'pvi.c1':['Financial management','Management financiar'],'pvi.c2':['Calculators','Calculatoare'],'pvi.c3':['Dashboards','Dashboard-uri'],'pvi.c4':['Planning (Gantt, schedules)','Planificare (Gantt, grafice)'],'pvi.c5':['Procurement','Achiziții'],'pvi.c6':['Reporting','Raportare'],'pvi.c7':['Management modules','Module de management'],
  'pvi.d1':['Construction & project management','Construcții & management de proiect'],'pvi.d2':['Real estate development','Dezvoltare imobiliară'],'pvi.d3':['Other project- and operations-based industries','Alte industrii bazate pe proiecte și operațiuni'],
  'pvi.t1':['First domain in development','Primul domeniu în dezvoltare'],'pvi.t2':['In development','În dezvoltare'],'pvi.t3':['Future extension','Extindere viitoare'],
+  'op.h':['One shared architecture. Every area keeps its own tools.','O singură arhitectură comună. Fiecare zonă își păstrează uneltele.'],
+ 'op.p':['Each area has its own tools and responsibilities; information moves between them through shared project and business data.','Fiecare zonă are uneltele și responsabilitățile ei; informația circulă între ele prin datele comune ale proiectului și ale firmei.'],
+ 'op.flag':['Concept · not all modules exist today','Concept · nu toate modulele există azi'],
+ 'op.la':['Available (Finance: Project Money Tracker)','Disponibil (Finanțe: Project Money Tracker)'],'op.lp':['In progress','În lucru'],'op.lc':['Concept, not available','Concept, indisponibil'],
+ 'op.note':['Not every client needs every area. TechFlow identifies the need and proposes the right combination. The areas shown are what we design for; they do not all exist yet and are not all integrated today.','Nu orice client are nevoie de toate zonele. TechFlow identifică nevoia și propune combinația potrivită. Zonele afișate sunt ce proiectăm; nu există încă toate și nu sunt toate integrate azi.'],
+ 'op.h1':['PROJECT /','DATE PROIECT /'],'op.h2':['BUSINESS DATA','DATE BUSINESS'],
+ 'op.n.mgmt':['Management & Reporting','Management & Raportare'],'op.n.fin':['Finance & Accounting','Finanțe & Contabilitate'],'op.n.eng':['Engineering & Estimating','Inginerie & Ofertare'],'op.n.proc':['Procurement & Purchasing','Achiziții & Aprovizionare'],'op.n.pm':['Project Management','Management de proiect'],'op.n.exec':['Execution & Quality','Execuție & Calitate'],'op.n.docs':['Contracts & Documents','Contracte & Documente'],
+ 'op.s.mgmt':['dashboards · KPIs · oversight','dashboard-uri · KPI · supraveghere'],'op.s.fin':['budget control · invoices · payments','control buget · facturi · plăți'],'op.s.eng':['quantities · estimates · offers','cantități · devize · oferte'],'op.s.proc':['orders · suppliers · commitments','comenzi · furnizori · angajamente'],'op.s.pm':['schedule · coordination · tasks','grafic · coordonare · sarcini'],'op.s.exec':['site progress · quality','progres pe șantier · calitate'],'op.s.docs':['contracts · documents · archive','contracte · documente · arhivă'],
+ 'op.e1':['Quantities','Cantități'],'op.e2':['Financial commitments','Angajamente financiare'],'op.e3':['Progress measurements|Work valuations','Măsurători de progres|Evaluări de lucrări'],'op.e4':['Cash flow · Reporting','Cash flow · Raportare'],
+ 'op.vis':['Management visibility across all areas','Management cu vizibilitate peste toate zonele'],
+ 'op.f0':['All flows','Toate fluxurile'],'op.f1':['Estimate to budget','De la ofertă la buget'],'op.f2':['Site to financial report','De pe șantier la raportul financiar'],'op.f3':['Cash flow to dashboard','De la cash flow la dashboard'],
+ 'op.c0':['Select a flow to follow the information between areas.','Alege un flux ca să urmărești informația între zone.'],
+ 'op.c1':['Engineering & Estimating → Quantities → Procurement → Financial Commitments → Budget Control','Inginerie & Ofertare → Cantități → Achiziții → Angajamente financiare → Control buget'],
+ 'op.c2':['Execution → Progress Measurements → Work Valuations → Invoices → Payments → Financial Reporting','Execuție → Măsurători de progres → Evaluări de lucrări → Facturi → Plăți → Raportare financiară'],
+ 'op.c3':['Finance → Cash Flow → Management Dashboard','Finanțe → Cash flow → Dashboard de management'],
  'pvi.n':['Construction is where we start, not where the brand stops. A domain listed here is not a promise that it is supported today.','Construcțiile sunt punctul de plecare, nu limita brandului. Un domeniu listat aici nu înseamnă că e deja susținut azi.'],
- 'ed.h':['One central data structure. Only the modules you need.','O structură centrală de date. Doar modulele de care ai nevoie.'],
- 'ed.p':['Each team works in its own tool; what one records reaches the others through shared project data. Pick a level to see how the combination changes.','Fiecare echipă lucrează în unealta ei; ce înregistrează una ajunge la celelalte prin datele comune ale proiectului. Alege un nivel ca să vezi cum se schimbă combinația.'],
- 'ed.flag':['Concept · not all modules exist today','Concept · nu toate modulele există azi'],
- 'ed.l1':['1 tool','O unealtă'],'ed.l2':['Several independent tools','Mai multe unelte independente'],'ed.l3':['Connected modules','Module conectate'],'ed.l4':['Integrated app','Aplicație integrată'],'ed.l5':['Custom operating system','Sistem de operare personalizat'],
- 'ed.d1':['One tool for one need — for example a project’s money. It starts alone; nothing else is required.','O singură unealtă pentru o singură nevoie — de exemplu banii unui proiect. Pornește singură; nu e nevoie de nimic altceva.'],
- 'ed.d2':['Several tools, each used on its own. They do not share data; each team keeps its own file.','Mai multe unelte, fiecare folosită separat. Nu împart date; fiecare echipă își păstrează fișierul.'],
- 'ed.d3':['Modules connected through shared project data: an order in one reaches the budget in another.','Module conectate prin datele comune ale proiectului: o comandă dintr-unul ajunge în bugetul altuia.'],
- 'ed.d4':['One application where every area works on the same central data.','O singură aplicație în care fiecare zonă lucrează pe aceleași date centrale.'],
- 'ed.d5':['A system built around how your company is structured: your roles, your flows, your reports.','Un sistem construit pe structura firmei tale: rolurile, fluxurile și rapoartele tale.'],
- 'ed.la':['Available (Finance: Project Money Tracker)','Disponibil (Finanțe: Project Money Tracker)'],'ed.lp':['In progress','În lucru'],'ed.lc':['Concept, not available','Concept, indisponibil'],
- 'ed.hub':['Central project & business data','Date centrale proiect & business'],
- 'ed.n.mgmt':['Management & Reporting','Management & Raportare'],'ed.n.fin':['Finance & Accounting','Finanțe & Contabilitate'],'ed.n.eng':['Engineering & Estimating','Inginerie & Ofertare'],'ed.n.proc':['Procurement & Contracts','Achiziții & Contracte'],'ed.n.pm':['Project Management','Management de proiect'],'ed.n.exec':['Execution & Quality','Execuție & Calitate'],'ed.n.docs':['Documents & Administration','Documente & Administrare'],
- 'ed.fl':['Click a flow to highlight the areas it touches','Apasă pe un flux ca să vezi zonele implicate'],
- 'ed.ft1':['Procurement to dashboard','De la achiziție la dashboard'],'ed.ft2':['Execution to financial report','De la execuție la raportul financiar'],
- 'ed.f1':['Procurement|Orders|Financial commitments|Budget control|Cashflow|Management dashboard','Achiziții|Comenzi|Angajamente financiare|Control buget|Cashflow|Dashboard management'],
- 'ed.f2':['Execution|Progress measurements|Work valuations|Invoices|Payments|Financial reporting','Execuție|Măsurători de progres|Evaluări de lucrări|Facturi|Plăți|Raportare financiară'],
- 'ed.note':['Not every client needs every module. TechFlow identifies the need and proposes the right combination. The areas shown are what we design for; they do not all exist yet and are not all integrated today.','Nu orice client are nevoie de toate modulele. TechFlow identifică nevoia și propune combinația potrivită. Zonele afișate sunt ce proiectăm; nu există încă toate și nu sunt toate integrate azi.'],
  'ct.go':['Opens an email to adrian@techflowtm.ro →','Deschide un email către adrian@techflowtm.ro →'],
  'ct.a.t':['Discuss your operational requirements','Discută cerințele operaționale ale firmei'],'ct.a.p':['Describe how your teams work and what each role needs. We reply by email.','Descrie cum lucrează echipele tale și ce are nevoie fiecare rol. Răspundem prin email.'],
  'ct.b.t':['Request a product preview','Cere o previzualizare de produs'],'ct.b.p':['Tell us which product interests you. We reply with what can be shown today.','Spune-ne ce produs te interesează. Răspundem cu ce se poate arăta azi.'],
@@ -955,36 +911,38 @@ document.getElementById('pmtdemo').addEventListener('click',e=>{
   renderDemo();
 });
 
-// ---- hero: ecosystem in action ----
-const EV=[[[1],'eco.e1',0],[[2,1],'eco.e2',1],[[1,4],'eco.e3',2],[[3,4],'eco.e4',3]];
-let ei=0;
-function ecoShow(){
-  const [ns,k,st]=EV[ei%4];
-  document.querySelectorAll('#eco .en').forEach(e=>e.classList.toggle('on',ns.includes(+e.dataset.n)));
-  document.querySelectorAll('#eco line').forEach(l=>l.classList.toggle('on',ns.includes(+l.dataset.n)));
-  document.querySelectorAll('#ecoProg i').forEach((e,i)=>e.classList.toggle('on',i<=st));
-  document.getElementById('ecoEv').textContent=t(k);
+// ---- operational ecosystem map ----
+const MN=[['mgmt',550,65,'a','cn'],['fin',861,152,'a','av'],['exec',939,353,'b','cn'],['docs',725,511,'b','cn'],['pm',375,511,'b','ip'],['eng',161,353,'b','ip'],['proc',239,152,'a','cn']];
+const ME=[['e1','M161 353 Q110 240 239 152',172,250,'start'],['e2','M239 152 Q550 215 861 152',550,172,'middle'],['e3','M939 353 Q990 240 861 152',925,236,'end'],['e4','M861 152 Q720 70 550 65',712,116,'middle']];
+const MF={0:{e:['e1','e2','e3','e4'],n:[]},1:{e:['e1','e2'],n:['eng','proc','fin']},2:{e:['e3','e4'],n:['exec','fin','mgmt']},3:{e:['e4'],n:['fin','mgmt']}};
+let mf=0;
+function renderMap(){
+  const lbl=(x,y,txt,cls,anc)=>txt.split('|').map((l,i)=>`<text class="${cls}" x="${x}" y="${y+i*14}"${anc?` text-anchor="${anc}"`:''}>${l}</text>`).join('');
+  let g=`<defs><radialGradient id="opg"><stop offset="0" stop-color="#3F78CC" stop-opacity=".4"/><stop offset="1" stop-color="#3F78CC" stop-opacity="0"/></radialGradient><filter id="opb" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+  g+=`<ellipse class="rg" cx="550" cy="300" rx="400" ry="235"/><circle cx="550" cy="300" r="150" fill="url(#opg)"/><circle class="rg2" cx="550" cy="300" r="100"/><circle class="rg2" cx="550" cy="300" r="80"/>`;
+  g+=MN.map(n=>`<line class="rad" data-k="${n[0]}" x1="550" y1="300" x2="${n[1]}" y2="${n[2]}"/>`).join('');
+  g+=ME.map(e=>`<path class="ed" data-e="${e[0]}" d="${e[1]}"/>`).join('');
+  g+=`<circle class="hub" cx="550" cy="300" r="58"/><text class="ht" x="550" y="296">${t('op.h1')}</text><text class="ht" x="550" y="312">${t('op.h2')}</text>`;
+  g+=ME.map(e=>lbl(e[2],e[3],t('op.'+e[0]),'el','').replace(/<text class="el"/g,`<text class="el" data-e="${e[0]}" text-anchor="${e[4]}"`)).join('');
+  g+=MN.map(n=>{const[k,x,y,p,st]=n;const ny=p==='a'?y-34:y+32,sy=p==='a'?y-18:y+49;return `<g class="nd s-${st}" data-k="${k}" tabindex="0" role="img" aria-label="${t('op.n.'+k)}"><circle class="glow" cx="${x}" cy="${y}" r="9"/><circle class="ring" cx="${x}" cy="${y}" r="8"/><circle class="dot" cx="${x}" cy="${y}" r="4"/><text class="nm" x="${x}" y="${ny}">${t('op.n.'+k)}</text><text class="sb" x="${x}" y="${sy}">${t('op.s.'+k)}</text></g>`}).join('');
+  g+=`<text class="vis" x="550" y="596">${t('op.vis')}</text>`;
+  document.getElementById('opSvg').innerHTML=g;
+  document.getElementById('opList').innerHTML=`<li class="hubrow" style="border:none">${t('op.h1')} ${t('op.h2')}</li>`+MN.map(n=>`<li class="s-${n[4]}" data-k="${n[0]}"><b>${t('op.n.'+n[0])}</b><small>${t('op.s.'+n[0])}</small></li>`).join('');
+  document.getElementById('opFlows').innerHTML=[0,1,2,3].map(i=>`<button data-f="${i}" aria-pressed="${i===mf}">${t('op.f'+i)}</button>`).join('');
+  applyMap(false);
 }
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{ei++;ecoShow()},3400);
-
-// ---- ecosystem diagram ----
-const NODES=['mgmt','fin','pm','eng','exec','proc','docs'];
-const LV={1:['fin'],2:['fin','eng','proc'],3:['fin','eng','proc','pm'],4:NODES,5:NODES};
-const FL={1:['proc','fin','mgmt'],2:['exec','eng','fin','mgmt']};
-let lv=3,fl=0;
-function renderDia(){
-  document.getElementById('edLv').innerHTML=[1,2,3,4,5].map(i=>`<button data-lv="${i}" aria-pressed="${i===lv}">${t('ed.l'+i)}</button>`).join('');
-  document.getElementById('edDesc').textContent=t('ed.d'+lv);
-  document.querySelectorAll('#edMap .edn').forEach(n=>{n.classList.toggle('on',LV[lv].includes(n.dataset.k));n.classList.toggle('hl',!!fl&&FL[fl].includes(n.dataset.k))});
-  document.querySelectorAll('#edMap line').forEach(l=>l.classList.toggle('on',lv>=3&&LV[lv].includes(l.dataset.k)));
-  document.getElementById('edHub').classList.toggle('os',lv===5);
-  document.getElementById('edFlows').innerHTML=[1,2].map(i=>`<button class="ed-flow" data-f="${i}" aria-pressed="${fl===i}"><b>${t('ed.ft'+i)}</b>${t('ed.f'+i).split('|').map(x=>`<span class="c">${x}</span>`).join('<span class="a">→</span>')}</button>`).join('');
+function applyMap(anim){
+  const f=MF[mf],on=mf>0,svg=document.getElementById('opSvg');
+  svg.querySelectorAll('.ed,.el').forEach(p=>{const i=f.e.includes(p.dataset.e);p.classList.toggle('on',on&&i);p.classList.toggle('dim',on&&!i)});
+  svg.querySelectorAll('.nd').forEach(p=>{const i=f.n.includes(p.dataset.k);p.classList.toggle('on',on&&i);p.classList.toggle('dim',on&&!i)});
+  svg.querySelectorAll('.rad').forEach(p=>p.classList.toggle('dim',on&&!f.n.includes(p.dataset.k)));
+  document.querySelectorAll('#opList li[data-k]').forEach(p=>{const i=f.n.includes(p.dataset.k);p.classList.toggle('on',on&&i);p.classList.toggle('dim',on&&!i)});
+  document.querySelectorAll('#opFlows button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===mf));
+  document.getElementById('opChain').textContent=t('op.c'+mf)||'';
 }
-document.getElementById('ecodia').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.lv){lv=+b.dataset.lv}else if(b.dataset.f){fl=fl===+b.dataset.f?0:+b.dataset.f}else return;
-  renderDia();
-});
+document.getElementById('opmap').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const n=+b.dataset.f;mf=(mf===n&&n!==0)?0:n;applyMap(true)});
+document.getElementById('opSvg').addEventListener('mouseover',e=>{const n=e.target.closest('.nd');document.querySelectorAll('#opSvg .rad').forEach(r=>r.classList.toggle('hot',!!n&&r.dataset.k===n.dataset.k))});
+document.getElementById('opSvg').addEventListener('mouseleave',()=>document.querySelectorAll('#opSvg .rad.hot').forEach(r=>r.classList.remove('hot')));
 
 // ---- concept previews on cards ----
 const nf=n=>Math.round(n).toLocaleString('en-US');
@@ -1021,7 +979,7 @@ document.querySelectorAll('#pvLp input').forEach(i=>i.addEventListener('change',
 function setMail(){
   document.querySelectorAll('[data-mail]').forEach(a=>{const k=a.dataset.mail;a.href='mailto:adrian@techflowtm.ro?subject='+encodeURIComponent(t('mail.'+k+'.s'))+'&body='+encodeURIComponent(t('mail.'+k+'.b'))});
 }
-function renderAll(){renderDemo();renderDia();ecoShow();est();mea();gBtn();lob();ppc();setMail();}
+function renderAll(){renderDemo();renderMap();est();mea();gBtn();lob();ppc();setMail();}
 function setLang(l){
   LANG=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
