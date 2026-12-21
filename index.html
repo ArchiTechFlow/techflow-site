@@ -116,20 +116,6 @@ section.block{padding:70px 0}
 .flagship .actions{margin-top:26px;display:flex;gap:11px;flex-wrap:wrap}
 .btn-dark{background:var(--navy-3);color:#fff}.btn-dark:hover{background:#2a4473}
 .btn-soft{background:var(--soft);color:var(--accent);border-color:var(--ln)}
-.flagship .right{background:linear-gradient(160deg,var(--navy-3),var(--navy));display:flex;align-items:center;justify-content:center;padding:30px;min-height:320px}
-.mock{width:100%;max-width:360px;background:#F7F9FB;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;font-size:11px}
-.mock .mbar{background:var(--navy-3);color:#EDF2F9;padding:11px 14px;font-weight:700;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center}
-.mock .mbar small{color:#9FB2CE;font-weight:500}
-.mock .mkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px}
-.mock .mkpi div{background:#fff;border:1px solid #e3e9f1;border-radius:8px;padding:8px}
-.mock .mkpi .k{color:#8A95A5;font-size:8.5px;text-transform:uppercase;letter-spacing:.4px}
-.mock .mkpi .v{font-family:var(--mono);font-weight:700;font-size:14px;margin-top:3px;color:var(--navy-3)}
-.mock .mkpi .v.bad{color:#B2362E}.mock .mkpi .v.good{color:#1D7549}
-.mock table{width:100%;border-collapse:collapse;font-family:var(--mono)}
-.mock td{padding:6px 14px;border-top:1px solid #eef2f7;text-align:right}
-.mock td:first-child{text-align:left;font-family:var(--sans);color:var(--ink2)}
-.mock tr.tot td{background:#DCE6F3;font-weight:700}
-
 /* SUBGROUP */
 .subgroup{margin-top:30px}
 .subgroup .sgt{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -201,6 +187,179 @@ section.block{padding:70px 0}
   .band,.flagship .left{padding:28px}.flagship{border-radius:16px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== ITERATION 2 ===== */
+.hero-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:44px}
+.hero-l .lede{margin-top:24px;padding-left:22px;border-left:2px solid var(--accent-ink);max-width:52ch}
+.hero-l .actions{margin-top:26px}
+.eco{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.eco-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eco-t{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#D3DCEA}
+.eco-c{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#E6BA70;border:1px solid rgba(230,186,112,.4);background:rgba(230,186,112,.12);padding:3px 8px;border-radius:6px}
+.eco-map{position:relative;height:196px;margin:12px 0}
+.eco-map svg{position:absolute;inset:0;width:100%;height:100%}
+.eco-map line{stroke:rgba(138,175,226,.3);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:4 4;transition:.3s}
+.eco-map line.on{stroke:#8AAFE2;stroke-width:2;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.eco-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);border:1px solid var(--accent-ink);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:700;color:#fff;line-height:1.2;padding:8px;box-shadow:0 0 0 8px rgba(63,120,204,.16)}
+.en{position:absolute;background:#1a2535;border:1px solid rgba(255,255,255,.16);color:#B9C4D6;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:600;transition:.3s}
+.en.on{border-color:var(--accent-ink);background:#26406b;color:#fff;box-shadow:0 0 0 3px rgba(138,175,226,.2)}
+.n1{left:0;top:2%}.n2{right:0;top:2%}.n3{left:0;bottom:2%}.n4{right:0;bottom:2%}
+.eco-ev{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.22);border-radius:10px;padding:10px 12px;font-size:13px;color:#D3DCEA;min-height:44px}
+.dotp{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#56d28f;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(86,210,143,.6)}100%{box-shadow:0 0 0 9px rgba(86,210,143,0)}}
+.eco-prog{display:flex;gap:6px;margin-top:12px}
+.eco-prog i{flex:1;font-style:normal;text-align:center;font-size:11px;padding:7px 3px;border-radius:8px;background:rgba(255,255,255,.05);color:#9FB2CE;border:1px solid rgba(255,255,255,.08);transition:.3s}
+.eco-prog i.on{background:rgba(63,120,204,.35);color:#fff;border-color:var(--accent-ink)}
+.eco-tools{list-style:none;margin-top:12px;display:grid;gap:6px}
+.eco-tools li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#D3DCEA;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.04)}
+.eco-tools .st{margin:0}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.eco-prog i{font-size:10px}}
+
+/* ladder + cards: aligned status */
+.lstep{display:flex;flex-direction:column}
+.lstep .top{display:flex;justify-content:space-between;align-items:center;min-height:22px}
+.lstep .st{margin-top:0}
+.card{display:flex;flex-direction:column}
+.card .arrow{margin-top:auto;padding-top:14px}
+.card .arrow:hover{text-decoration:underline}
+.card .pv{margin-top:14px}
+
+/* products vs industries */
+.pvi{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.pvi-c{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.pvi-c h4{font-size:16px;font-weight:700}.pvi-c small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips li{background:var(--soft);color:var(--accent);font-size:13px;font-weight:600;padding:6px 11px;border-radius:8px}
+.dom{list-style:none;margin-top:14px;display:grid;gap:8px}
+.dom li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:9px 12px;border:1px solid var(--ln);border-radius:9px}
+.dom li .tag{flex:0 0 auto;text-align:center}
+.pvi-n{grid-column:1/-1;color:var(--ink2);font-size:14px}
+@media(max-width:700px){.pvi{grid-template-columns:1fr}.dom li{flex-direction:column;align-items:flex-start}}
+
+/* flagship + demo */
+.flagship{grid-template-columns:1fr}
+@media(min-width:861px){.flagship ul{grid-template-columns:1fr 1fr}}
+.demo{background:linear-gradient(160deg,var(--navy-3),var(--navy));padding:26px 30px 24px;color:#EDF2F9}
+.demo-hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.demo-t{font-weight:700;font-size:15px}
+.demo-flag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#E6BA70;border:1px solid rgba(230,186,112,.4);background:rgba(230,186,112,.12);padding:4px 9px;border-radius:6px}
+.demo-note{font-size:13px;color:#9FB2CE;margin-top:8px;max-width:84ch}
+.demo-hint{font-size:12.5px;color:#9FB2CE;margin-top:10px}
+.demo-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:18px}
+.seg{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.seg button{font:inherit;font-size:13px;font-weight:600;white-space:nowrap;color:#B9C4D6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:8px 13px;border-radius:9px;cursor:pointer;transition:.15s}
+.seg button:hover{background:rgba(255,255,255,.12)}
+.seg button[aria-pressed=true]{background:var(--accent-2);color:#fff;border-color:var(--accent-2)}
+.dbody{background:#F7F9FB;color:var(--ink);border-radius:14px;padding:18px;margin-top:14px;min-height:320px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:12px;cursor:pointer;align-self:start}
+.kpi:hover{border-color:var(--accent-2)}
+.kpi .k{font-size:11px;color:#8A95A5;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--navy-3);margin-top:3px}
+.kpi.bad .v{color:var(--bad)}.kpi.good .v{color:var(--good)}
+.kpi .f{display:none;font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.kpi[aria-expanded=true] .f{display:block}
+.dh{font-size:13px;font-weight:700;color:var(--ink);margin:20px 0 0}
+.sbar{display:flex;height:28px;border-radius:7px;overflow:hidden;background:#e3e9f1;margin-top:8px}
+.sbar span{display:block;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pan{background:#fff;border:1px solid #e3e9f1;border-radius:10px;padding:14px}
+.pan h5{font-size:13px;font-weight:700}
+.mrow{display:grid;grid-template-columns:100px 1fr 84px;gap:10px;align-items:center;font-size:13px;margin-top:12px}
+.mrow .tr{height:10px;border-radius:5px;background:#e3e9f1;overflow:hidden}
+.mrow .tr span{display:block;height:100%;background:var(--accent-2)}
+.mrow b{font-family:var(--mono);text-align:right;font-weight:600}
+.cols{display:flex;gap:8px;height:170px;margin-top:14px}
+.cols .m{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.cols .pair{display:flex;gap:3px;align-items:flex-end;width:100%;flex:1}
+.cols .pair span{flex:1;border-radius:3px 3px 0 0;display:block;min-height:1px}
+.cols .lb{font-size:11px;color:var(--ink3)}.cols .cu{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--navy-3)}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid #e3e9f1;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#8A95A5;font-weight:600}
+.tbl td.n{font-family:var(--mono)}
+.tbl tr.row{cursor:pointer}.tbl tr.row:hover td{background:#eef3f9}
+.tbl tr.tot td{background:#DCE6F3;font-weight:700}
+.tbl tr.det td{background:#fff;text-align:left;font-size:13px;color:var(--ink2)}
+.tbl .bar{display:inline-block;width:70px;height:8px;border-radius:4px;background:#e3e9f1;overflow:hidden;vertical-align:middle}.tbl .bar span{display:block;height:100%;background:var(--accent-2)}
+.lk{font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;margin-top:6px;padding:0}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.demo{padding:20px 16px}.dbody{padding:12px}.mrow{grid-template-columns:84px 1fr 72px}}
+
+/* concept previews on cards */
+.pv{border:1px dashed var(--ln2);border-radius:10px;background:#F7F9FB;padding:12px;font-size:12.5px;color:var(--ink)}
+.pv-lab{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--warn);margin-bottom:8px}
+.pv table{width:100%;border-collapse:collapse;font-size:12px}
+.pv td{padding:4px 3px;border-bottom:1px solid #e6ecf3}.pv td.r{text-align:right;font-family:var(--mono)}
+.pv input[type=number]{width:62px;font:inherit;font-family:var(--mono);font-size:12px;padding:3px 4px;border:1px solid var(--ln2);border-radius:5px;background:#fff}
+.pv tr.t td{font-weight:700;border-bottom:none}
+.pv .btn-mini{font:inherit;font-size:12px;font-weight:600;color:var(--accent);background:#fff;border:1px solid var(--ln2);border-radius:7px;padding:5px 9px;cursor:pointer;margin-top:10px}
+.pv .btn-mini[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gr{display:grid;grid-template-columns:76px 1fr;gap:6px;align-items:center;font-size:11.5px;margin-top:5px}
+.gtrack{position:relative;height:16px;background:#e6ecf3;border-radius:4px}
+.gbar{position:absolute;top:0;height:100%;border-radius:4px;background:var(--accent-2);overflow:hidden}
+.gbar i{display:block;height:100%;background:rgba(0,0,0,.28)}
+.gfl{position:absolute;top:5px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#b8c4d4 0 3px,transparent 3px 6px);display:none}
+.pv.crit .gbar.cr{background:var(--bad)}.pv.crit .gfl{display:block}
+.gax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink3);margin-top:6px}
+.pv svg{width:100%;height:auto;display:block}
+.pv .sl{display:flex;align-items:center;gap:8px;margin-top:8px}.pv .sl input{flex:1}
+.pv .res{font-family:var(--mono);font-size:12px;margin-top:6px;line-height:1.6}
+.lp label{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:12.5px;cursor:pointer}
+.ppc{height:8px;border-radius:4px;background:#e3e9f1;overflow:hidden;margin-top:8px}.ppc span{display:block;height:100%;background:var(--good);transition:.25s}
+
+/* ecosystem diagram */
+.ecodia{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:30px;margin-top:34px;box-shadow:var(--shadow-lg)}
+.ed-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.ed-top h3{font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:-.3px;max-width:30ch}
+.ed-top p{color:var(--ink2);margin-top:8px;max-width:64ch;font-size:15px}
+.ecodia .demo-flag{background:#FBF2E3;color:var(--warn);border-color:#ecd8ad}
+.ed-lv{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.ed-lv button{font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:9px;border:1px solid var(--ln2);background:#fff;color:var(--ink2);cursor:pointer;transition:.15s}
+.ed-lv button:hover{border-color:var(--accent-2)}
+.ed-lv button[aria-pressed=true]{background:var(--navy-3);color:#fff;border-color:var(--navy-3)}
+.ed-desc{margin-top:12px;font-size:14.5px;color:var(--ink2);min-height:44px;max-width:80ch}
+.ed-map{position:relative;height:430px;margin-top:10px;background:radial-gradient(500px 260px at 50% 50%,#EAF1FA,transparent 70%)}
+.ed-map svg{position:absolute;inset:0;width:100%;height:100%}
+.ed-map line{stroke:var(--ln2);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:5 5;transition:.3s}
+.ed-map line.on{stroke:var(--accent-2);stroke-width:2.5;stroke-dasharray:none}
+.ed-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:linear-gradient(160deg,var(--accent),var(--navy-3));color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px;line-height:1.25;padding:16px;box-shadow:0 0 0 10px rgba(44,90,158,.12),var(--shadow-lg);transition:.3s}
+.ed-hub.os{box-shadow:0 0 0 10px rgba(44,90,158,.2),0 0 0 22px rgba(44,90,158,.08),var(--shadow-lg)}
+.edn{position:absolute;width:176px;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink3);opacity:.6;transition:.3s}
+.edn.on{opacity:1;color:var(--ink);border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(63,120,204,.15),var(--shadow)}
+.edn.hl{opacity:1;background:#EAF1FA;border-color:var(--accent);box-shadow:0 0 0 4px rgba(44,90,158,.25)}
+.ed-fl{margin-top:20px;display:grid;gap:10px}
+.ed-fl h5{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3)}
+.ed-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;text-align:left;font:inherit;border:1px solid var(--ln);background:#fff;border-radius:11px;padding:10px 12px;cursor:pointer;transition:.15s}
+.ed-flow:hover{border-color:var(--accent-2)}
+.ed-flow[aria-pressed=true]{border-color:var(--accent);background:#F3F8FD}
+.ed-flow b{font-size:12px;color:var(--accent);margin-right:6px;flex:0 0 100%}
+.ed-flow span.c{font-size:12.5px;font-weight:600;background:var(--soft);color:var(--accent);padding:4px 9px;border-radius:7px}
+.ed-flow span.a{color:var(--ink3);font-size:13px}
+.ed-note{margin-top:16px;font-size:13.5px;color:var(--ink2)}
+.ecodia+.band{margin-top:22px}
+@media(max-width:760px){
+  .ecodia{padding:20px 16px}
+  .ed-map{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none}
+  .ed-map svg{display:none}
+  .ed-hub{position:static;transform:none;grid-column:1/-1;width:auto;height:auto;border-radius:12px;padding:14px}
+  .edn{position:static;transform:none;width:auto}
+}
+
+/* contact: three clear actions */
+.ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.ct-card{display:flex;flex-direction:column;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;transition:.16s}
+.ct-card:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.ct-card h4{font-size:17px;font-weight:700;color:#fff}
+.ct-card p{color:#B9C4D6;font-size:14.5px;margin-top:8px}
+.ct-card .go{margin-top:auto;padding-top:16px;font-size:13px;font-weight:600;color:var(--accent-ink)}
+.contact .links{margin-top:22px}
+@media(max-width:860px){.ct-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -230,12 +389,29 @@ section.block{padding:70px 0}
         <h1 data-i18n="hero.h1">Your projects. <span class="hl">Connected. Controlled. Optimized.</span></h1>
         <p class="sub" data-i18n="hero.sub">We design and build digital tools, financial models, automated workflows and interactive dashboards that connect every role and department involved in your projects.</p>
         <p class="sub" data-i18n="hero.sub2">From budgeting, cost control and financial reporting to engineering, execution and project management — we give your teams the tools to work smarter, stay connected and maintain control at every stage.</p>
-      </div>
-      <div class="hero-r">
         <p class="lede" data-i18n="hero.lede">From a single spreadsheet to a full operating system — one ecosystem that grows with your projects.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#ecosystem" data-i18n="hero.cta1">See the whole ecosystem →</a>
           <a class="btn btn-ghost" href="#compare" data-i18n="hero.cta2">Why not just spreadsheets?</a>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="eco" id="eco">
+          <div class="eco-top"><span class="eco-t" data-i18n="eco.t">Ecosystem in action</span><span class="eco-c" data-i18n="eco.c">Concept</span></div>
+          <div class="eco-map" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line data-n="1" x1="50" y1="50" x2="14" y2="12"/><line data-n="2" x1="50" y1="50" x2="86" y2="12"/><line data-n="3" x1="50" y1="50" x2="14" y2="88"/><line data-n="4" x1="50" y1="50" x2="86" y2="88"/></svg>
+            <div class="eco-hub" data-i18n="eco.hub">Project data</div>
+            <span class="en n1" data-n="1" data-i18n="eco.n1">Finance</span><span class="en n2" data-n="2" data-i18n="eco.n2">Procurement</span>
+            <span class="en n3" data-n="3" data-i18n="eco.n3">Execution</span><span class="en n4" data-n="4" data-i18n="eco.n4">Management</span>
+          </div>
+          <div class="eco-ev"><span class="dotp"></span><span id="ecoEv"></span></div>
+          <div class="eco-prog" id="ecoProg"><i data-i18n="eco.s1">1 tool</i><i data-i18n="eco.s2">Connected tools</i><i data-i18n="eco.s3">Integrated app</i><i data-i18n="eco.s4">Custom system</i></div>
+          <ul class="eco-tools">
+            <li><span>Project Money Tracker</span><span class="st now" data-i18n="st.now">Available now</span></li>
+            <li><span data-i18n="tool.c2t">Quick estimate calculator</span><span class="st soon" data-i18n="st.prog">In progress</span></li>
+            <li><span data-i18n="mod.m1t">Gantt chart</span><span class="st soon" data-i18n="st.build">Building</span></li>
+            <li><span data-i18n="lad.5t">Custom systems</span><span class="st soon" data-i18n="st.req">On request</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -252,11 +428,11 @@ section.block{padding:70px 0}
   <div class="wrap">
     <div class="lh" data-i18n="lad.h">The ladder — from a single tool to your whole business</div>
     <div class="steps">
-      <a class="lstep" href="#now"><div class="n">01</div><h4 data-i18n="lad.1t">Spreadsheets</h4><p data-i18n="lad.1p">Excel & Sheets packs that run your project's numbers.</p><span class="st now" data-i18n="st.now">Available now</span><span class="grow">→</span></a>
-      <a class="lstep" href="#tools"><div class="n">02</div><h4 data-i18n="lad.2t">Buy-once tools</h4><p data-i18n="lad.2p">Single-file calculators & dashboards you own forever.</p><span class="st soon" data-i18n="st.prog">In progress</span><span class="grow">→</span></a>
-      <a class="lstep" href="#apps"><div class="n">03</div><h4 data-i18n="lad.3t">Standalone apps</h4><p data-i18n="lad.3p">Complete apps that cover a whole domain, end to end.</p><span class="st soon" data-i18n="st.build">Building</span><span class="grow">→</span></a>
-      <a class="lstep" href="#modules"><div class="n">04</div><h4 data-i18n="lad.4t">Management modules</h4><p data-i18n="lad.4p">Gantt, schedules, balance line — each one its own app.</p><span class="st soon" data-i18n="st.build">Building</span><span class="grow">→</span></a>
-      <a class="lstep" href="#custom"><div class="n">05</div><h4 data-i18n="lad.5t">Custom systems</h4><p data-i18n="lad.5p">A full system built around how your business runs.</p><span class="st soon" data-i18n="st.req">On request</span></a>
+      <a class="lstep" href="#now"><div class="top"><span class="n">01</span><span class="st now" data-i18n="st.now">Available now</span></div><h4 data-i18n="lad.1t">Spreadsheets</h4><p data-i18n="lad.1p">Excel & Sheets packs that run your project's numbers.</p><span class="grow">→</span></a>
+      <a class="lstep" href="#tools"><div class="top"><span class="n">02</span><span class="st soon" data-i18n="st.prog">In progress</span></div><h4 data-i18n="lad.2t">Buy-once tools</h4><p data-i18n="lad.2p">Single-file calculators & dashboards you own forever.</p><span class="grow">→</span></a>
+      <a class="lstep" href="#apps"><div class="top"><span class="n">03</span><span class="st soon" data-i18n="st.build">Building</span></div><h4 data-i18n="lad.3t">Standalone apps</h4><p data-i18n="lad.3p">Complete apps that cover a whole domain, end to end.</p><span class="grow">→</span></a>
+      <a class="lstep" href="#modules"><div class="top"><span class="n">04</span><span class="st soon" data-i18n="st.build">Building</span></div><h4 data-i18n="lad.4t">Management modules</h4><p data-i18n="lad.4p">Gantt, schedules, balance line — each one its own app.</p><span class="grow">→</span></a>
+      <a class="lstep" href="#custom"><div class="top"><span class="n">05</span><span class="st soon" data-i18n="st.req">On request</span></div><h4 data-i18n="lad.5t">Custom systems</h4><p data-i18n="lad.5p">A full system built around how your business runs.</p></a>
     </div>
   </div>
 </section>
@@ -285,21 +461,15 @@ section.block{padding:70px 0}
           <a class="btn btn-soft" href="#contact" data-i18n="now.preview">Ask for a preview</a>
         </div>
       </div>
-      <div class="right">
-        <div class="mock" aria-hidden="true">
-          <div class="mbar">Project Money Tracker <small>EUR</small></div>
-          <div class="mkpi">
-            <div><div class="k" data-i18n="mock.topay">To pay</div><div class="v">224,400</div></div>
-            <div><div class="k" data-i18n="mock.profit">Profit</div><div class="v good">+38,000</div></div>
-            <div><div class="k" data-i18n="mock.missing">Missing</div><div class="v bad">24,400</div></div>
-          </div>
-          <table>
-            <tr><td data-i18n="mock.budget">Total budget</td><td>1,240,000</td></tr>
-            <tr><td data-i18n="mock.paid">Paid</td><td>1,015,600</td></tr>
-            <tr><td data-i18n="mock.inv">Invoices issued</td><td>8</td></tr>
-            <tr class="tot"><td data-i18n="mock.left">Left to pay</td><td>224,400</td></tr>
-          </table>
+      <div class="demo" id="pmtdemo">
+        <div class="demo-hd"><span class="demo-t"><span>Project Money Tracker</span> · <span data-i18n="d.t">Interactive preview</span></span><span class="demo-flag" data-i18n="d.flag">Concept preview · fictional data</span></div>
+        <p class="demo-note" data-i18n="d.note">Illustrative interface showing the direction of the structure. Figures are invented and reconcile only inside this demo; not every view exists in the current file. Amounts in thousands of EUR.</p>
+        <div class="demo-bar">
+          <div class="seg" id="dProj" role="group" aria-label="Project"></div>
+          <div class="seg" id="dTabs" role="group" aria-label="View"></div>
         </div>
+        <div class="dbody" id="dBody" aria-live="polite"></div>
+        <p class="demo-hint" data-i18n="d.hint">Click a figure to see how it is calculated.</p>
       </div>
     </div>
   </div>
@@ -310,26 +480,38 @@ section.block{padding:70px 0}
     <div class="khead reveal">
       <span class="kstep" data-i18n="tool.step">02 · BUY-ONCE TOOLS</span>
       <h2 data-i18n="tool.h">Calculators and dashboards you take with you.</h2>
-      <p data-i18n="tool.p">One file that runs in any browser. No install, no account, no internet once you have it. Open it and work. The spreadsheet pack was the first — a whole family is on the way.</p>
+      <p data-i18n="tool.p">Single-file calculators and dashboards designed to run in any browser, with no install and no account. The spreadsheet pack was the first — a whole family is on the way.</p>
     </div>
     <div class="grid g3">
       <div class="card reveal">
         <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><span class="tag tag-live" data-i18n="tool.c1tag">Live</span></div>
         <h3>Project Money Tracker</h3>
         <p data-i18n="tool.c1p">A project's money, calculated automatically. The flagship, available now.</p>
-        <span class="arrow" data-i18n="tool.c1a">See it above ↑</span>
+        <a class="arrow" href="#pmtdemo" data-i18n="tool.c1a">See it above ↑</a>
       </div>
       <div class="card reveal">
         <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h16M8 15l3-4 2 2 4-6"/></svg></div><span class="tag tag-soon" data-i18n="st.coming">Coming</span></div>
         <h3 data-i18n="tool.c2t">Quick estimate calculator</h3>
         <p data-i18n="tool.c2p">Quantities × unit prices → an estimate and a quote, in one screen.</p>
-        <span class="arrow" data-i18n="st.prog">In progress</span>
+        <div class="pv" id="pvEst"><div class="pv-lab" data-i18n="pv.lab">Concept preview · fictional data</div>
+          <table>
+            <tr><td data-i18n="pv.e1">Concrete (m³)</td><td><input type="number" min="0" value="42" data-q="118" aria-label="m³"></td><td class="r">×118</td><td class="r s"></td></tr>
+            <tr><td data-i18n="pv.e2">Rebar (kg)</td><td><input type="number" min="0" value="3800" data-q="1.15" aria-label="kg"></td><td class="r">×1.15</td><td class="r s"></td></tr>
+            <tr><td data-i18n="pv.e3">Formwork (m²)</td><td><input type="number" min="0" value="210" data-q="24" aria-label="m²"></td><td class="r">×24</td><td class="r s"></td></tr>
+            <tr class="t"><td colspan="3" data-i18n="pv.e4">Estimate (EUR)</td><td class="r" id="estT"></td></tr>
+            <tr class="t"><td colspan="3" data-i18n="pv.e5">Quote, +12% margin</td><td class="r" id="estQ"></td></tr>
+          </table></div>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
       </div>
       <div class="card reveal">
         <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div><span class="tag tag-soon" data-i18n="st.coming">Coming</span></div>
         <h3 data-i18n="tool.c3t">On-plan measurements</h3>
         <p data-i18n="tool.c3p">Areas, perimeters and volumes off a drawing, without hand errors.</p>
-        <span class="arrow" data-i18n="st.prog">In progress</span>
+        <div class="pv" id="pvMea"><div class="pv-lab" data-i18n="pv.lab">Concept preview · fictional data</div>
+          <svg viewBox="0 0 200 134" aria-label="plan"><polygon points="10,5 170,5 170,65 110,65 110,125 10,125" fill="#E6EEF8" stroke="#2C5A9E" stroke-width="2"/><text x="90" y="18" font-size="9" text-anchor="middle" fill="#4D5868">8.0 m</text><text x="178" y="38" font-size="9" fill="#4D5868">3.0</text><text x="4" y="68" font-size="9" fill="#4D5868" transform="rotate(-90 6 68)">6.0 m</text><text x="60" y="60" font-size="10" fill="#2C5A9E" font-weight="700" text-anchor="middle" id="meaA"></text></svg>
+          <div class="sl"><span data-i18n="pv.m1">Wall height</span><input type="range" id="meaH" min="2.4" max="3.6" step="0.1" value="2.7"><b id="meaHv"></b></div>
+          <div class="res" id="meaR"></div></div>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
       </div>
     </div>
   </div>
@@ -340,45 +522,60 @@ section.block{padding:70px 0}
     <div class="khead reveal">
       <span class="kstep" data-i18n="app.step">03 · STANDALONE APPS</span>
       <h2 data-i18n="app.h">Complete apps for an entire domain.</h2>
-      <p data-i18n="app.p">The step beyond a single tool: an app that covers a domain end to end. Construction and project management are where our experience runs deepest; the same logic applies to any project-based organization.</p>
+      <p data-i18n="app.p">The step beyond a single tool: an app that covers a domain end to end. Construction and project management are where we start; the same logic can extend to other project- and operations-based organizations.</p>
+    </div>
+    <div class="pvi reveal">
+      <div class="pvi-c"><h4 data-i18n="pvi.p">Products & tools</h4><small data-i18n="pvi.ps">What TechFlow builds</small>
+        <ul class="chips"><li data-i18n="pvi.c1">Financial management</li><li data-i18n="pvi.c2">Calculators</li><li data-i18n="pvi.c3">Dashboards</li><li data-i18n="pvi.c4">Planning (Gantt, schedules)</li><li data-i18n="pvi.c5">Procurement</li><li data-i18n="pvi.c6">Reporting</li><li data-i18n="pvi.c7">Management modules</li></ul></div>
+      <div class="pvi-c"><h4 data-i18n="pvi.i">Industries & domains</h4><small data-i18n="pvi.is">Where it applies</small>
+        <ul class="dom"><li><span data-i18n="pvi.d1">Construction & project management</span><span class="tag tag-soon" data-i18n="pvi.t1">First domain in development</span></li>
+        <li><span data-i18n="pvi.d2">Real estate development</span><span class="tag tag-soon" data-i18n="pvi.t2">In development</span></li>
+        <li><span data-i18n="pvi.d3">Other project- and operations-based industries</span><span class="tag tag-cat" data-i18n="pvi.t3">Future extension</span></li></ul></div>
+      <p class="pvi-n" data-i18n="pvi.n">Construction is where we start, not where the brand stops. A domain listed here is not a promise that it is supported today.</p>
     </div>
     <div class="subgroup reveal">
-      <div class="sgt" data-i18n="app.g1">Construction & project management · core expertise</div>
+      <div class="sgt" data-i18n="app.g1">First domain in development: construction & project management</div>
       <div class="grid g3">
         <div class="card">
           <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><span class="tag tag-soon" data-i18n="st.build">Building</span></div>
           <h3 data-i18n="app.a1t">Project management</h3>
           <p data-i18n="app.a1p">One place for budget, progress claims, payments and documents — all linked.</p>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
         </div>
         <div class="card">
           <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span class="tag tag-soon" data-i18n="st.build">Building</span></div>
           <h3 data-i18n="app.a2t">Estimating & quantities</h3>
           <p data-i18n="app.a2p">From the bill of quantities to the quote you send the client, in one controlled flow.</p>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
         </div>
         <div class="card">
           <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></div><span class="tag tag-soon" data-i18n="st.build">Building</span></div>
           <h3 data-i18n="app.a3t">Real estate development</h3>
           <p data-i18n="app.a3p">Feasibility, cash flow and profit on a development project, from one screen.</p>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
         </div>
       </div>
     </div>
     <div class="subgroup reveal">
-      <div class="sgt" data-i18n="app.g2">Other domains · next</div>
+      <div class="sgt" data-i18n="app.g2">Future domains</div>
       <div class="grid g3">
         <div class="card">
           <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></div><span class="tag tag-cat" data-i18n="st.cat">Category</span></div>
           <h3 data-i18n="app.b1t">Pick a domain</h3>
           <p data-i18n="app.b1p">Same rigor, a different field. The model repeats anywhere operational chaos lives.</p>
+        <a class="arrow" href="#contact" data-i18n="card.talk">Talk to us →</a>
         </div>
         <div class="card">
           <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20"/></svg></div><span class="tag tag-cat" data-i18n="st.cat">Category</span></div>
-          <h3 data-i18n="app.b2t">Tell us what hurts</h3>
+          <h3 data-i18n="app.b2t">Tell us what your operations need</h3>
           <p data-i18n="app.b2p">The next domain is chosen by who needs it most. It could be yours.</p>
+        <a class="arrow" href="#contact" data-i18n="card.talk">Talk to us →</a>
         </div>
         <div class="card">
           <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v4M3 5h4M6 17v4M4 19h4M13 3l2.5 6.5L22 12l-6.5 2.5L13 21l-2.5-6.5L4 12l6.5-2.5z"/></svg></div><span class="tag tag-cat" data-i18n="st.cat">Category</span></div>
-          <h3 data-i18n="app.b3t">Built to order</h3>
+          <h3 data-i18n="app.b3t">Designed around your needs</h3>
           <p data-i18n="app.b3p">A new domain becomes a new app. The map is the same; the content is yours.</p>
+        <a class="arrow" href="#contact" data-i18n="card.talk">Talk to us →</a>
         </div>
       </div>
     </div>
@@ -397,16 +594,42 @@ section.block{padding:70px 0}
         <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h10M3 10h14M3 15h7M3 20h12"/></svg></div><span class="tag tag-soon" data-i18n="st.module">Module</span></div>
         <h3 data-i18n="mod.m1t">Gantt chart</h3>
         <p data-i18n="mod.m1p">Activities, durations, dependencies and the critical path — the chart that tells you if you're on schedule.</p>
+        <div class="pv" id="pvGantt"><div class="pv-lab" data-i18n="pv.lab">Concept preview · fictional data</div>
+          <div class="gr"><span data-i18n="pv.g1">Excavation</span><div class="gtrack"><div class="gbar cr" style="left:0;width:15%"><i style="width:100%"></i></div></div></div>
+          <div class="gr"><span data-i18n="pv.g2">Foundations</span><div class="gtrack"><div class="gbar cr" style="left:15%;width:20%"><i style="width:100%"></i></div></div></div>
+          <div class="gr"><span data-i18n="pv.g3">Structure</span><div class="gtrack"><div class="gbar cr" style="left:35%;width:30%"><i style="width:60%"></i></div></div></div>
+          <div class="gr"><span data-i18n="pv.g4">Envelope</span><div class="gtrack"><div class="gbar" style="left:65%;width:20%"><i style="width:0"></i></div><div class="gfl" style="left:85%;width:10%"></div></div></div>
+          <div class="gr"><span data-i18n="pv.g5">Fit-out</span><div class="gtrack"><div class="gbar cr" style="left:65%;width:30%"><i style="width:0"></i></div></div></div>
+          <div class="gr"><span data-i18n="pv.g6">Handover</span><div class="gtrack"><div class="gbar cr" style="left:95%;width:5%"><i style="width:0"></i></div></div></div>
+          <div class="gax"><span data-i18n="pv.gw1">Week 1</span><span data-i18n="pv.gw2">Week 20</span></div>
+          <button class="btn-mini" id="gCrit" aria-pressed="false" data-i18n="pv.gc">Show critical path</button>
+          <p style="font-size:11.5px;color:var(--ink3);margin-top:8px" data-i18n="pv.gn">Finish-to-start dependencies; dark fill = progress; dashed = float.</p></div>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
       </div>
       <div class="card reveal">
         <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20L9 8l4 6 4-10 4 16"/></svg></div><span class="tag tag-soon" data-i18n="st.module">Module</span></div>
         <h3 data-i18n="mod.m2t">Line of balance</h3>
         <p data-i18n="mod.m2p">For repetitive work: see each crew's pace and where they'll collide.</p>
+        <div class="pv" id="pvLob"><div class="pv-lab" data-i18n="pv.lab">Concept preview · fictional data</div>
+          <svg viewBox="0 0 240 150" id="lobSvg" aria-label="line of balance"></svg>
+          <button class="btn-mini" id="lobBtn" aria-pressed="false" data-i18n="pv.lb">Masonry crew works faster</button>
+          <p style="font-size:11.5px;margin-top:8px" id="lobMsg"></p></div>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
       </div>
       <div class="card reveal">
         <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div><span class="tag tag-soon" data-i18n="st.module">Module</span></div>
         <h3 data-i18n="mod.m3t">Last Planner</h3>
         <p data-i18n="mod.m3p">The weekly planning that keeps crews' promises, not just the theoretical schedule.</p>
+        <div class="pv lp" id="pvLp"><div class="pv-lab" data-i18n="pv.lab">Concept preview · fictional data</div>
+          <div style="font-size:11.5px;color:var(--ink3)" data-i18n="pv.l0">Weekly commitments · tick what was completed</div>
+          <label><input type="checkbox" checked> <span data-i18n="pv.l1">Pour slab, level 3</span></label>
+          <label><input type="checkbox" checked> <span data-i18n="pv.l2">Install rebar, level 4</span></label>
+          <label><input type="checkbox"> <span data-i18n="pv.l3">Deliver facade panels</span></label>
+          <label><input type="checkbox" checked> <span data-i18n="pv.l4">Approve MEP shop drawings</span></label>
+          <label><input type="checkbox"> <span data-i18n="pv.l5">Close wall openings, level 2</span></label>
+          <div class="ppc"><span id="ppcB"></span></div>
+          <div style="font-size:12px;margin-top:6px"><b data-i18n="pv.lp">Plan completed</b>: <b id="ppcV" style="font-family:var(--mono)"></b></div></div>
+        <a class="arrow" href="#contact" data-i18n="card.ask">Ask for a preview →</a>
       </div>
     </div>
   </div>
@@ -439,6 +662,14 @@ section.block{padding:70px 0}
     <div class="khead reveal">
       <span class="kstep" data-i18n="cust.step">05 · THE TOP · CUSTOM SYSTEMS</span>
       <h2 data-i18n="cust.h">Your business ecosystem, built to measure.</h2>
+    </div>
+    <div class="ecodia reveal" id="ecodia">
+      <div class="ed-top"><div><h3 data-i18n="ed.h">One central data structure. Only the modules you need.</h3><p data-i18n="ed.p">Each team works in its own tool; what one records reaches the others through shared project data. Pick a level to see how the combination changes.</p></div><span class="demo-flag" data-i18n="ed.flag">Concept · not all modules exist today</span></div>
+      <div class="ed-lv" id="edLv" role="group" aria-label="Level"></div>
+      <p class="ed-desc" id="edDesc" aria-live="polite"></p>
+      <div class="ed-map" id="edMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line data-k="mgmt" x1="50" y1="50" x2="50" y2="9"/><line data-k="fin" x1="50" y1="50" x2="17" y2="17"/><line data-k="pm" x1="50" y1="50" x2="83" y2="17"/><line data-k="eng" x1="50" y1="50" x2="9" y2="52"/><line data-k="exec" x1="50" y1="50" x2="91" y2="52"/><line data-k="proc" x1="50" y1="50" x2="25" y2="89"/><line data-k="docs" x1="50" y1="50" x2="75" y2="89"/></svg><div class="ed-hub" id="edHub" data-i18n="ed.hub">Central project & business data</div><div class="edn" data-k="mgmt" style="left:50%;top:9%" data-i18n="ed.n.mgmt"></div><div class="edn" data-k="fin" style="left:17%;top:17%" data-i18n="ed.n.fin"></div><div class="edn" data-k="pm" style="left:83%;top:17%" data-i18n="ed.n.pm"></div><div class="edn" data-k="eng" style="left:9%;top:52%" data-i18n="ed.n.eng"></div><div class="edn" data-k="exec" style="left:91%;top:52%" data-i18n="ed.n.exec"></div><div class="edn" data-k="proc" style="left:25%;top:89%" data-i18n="ed.n.proc"></div><div class="edn" data-k="docs" style="left:75%;top:89%" data-i18n="ed.n.docs"></div></div>
+      <div class="ed-fl"><h5 data-i18n="ed.fl">Click a flow to highlight the areas it touches</h5><div id="edFlows"></div></div>
+      <p class="ed-note" data-i18n="ed.note">Not every client needs every module. TechFlow identifies the need and proposes the right combination. The areas shown are what we design for; they do not all exist yet and are not all integrated today.</p>
     </div>
     <div class="band reveal">
       <h3 data-i18n="cust.bh">When off-the-shelf tools aren't enough, we build the system that runs your company.</h3>
@@ -473,7 +704,7 @@ section.block{padding:70px 0}
 <section class="block" id="next">
   <div class="wrap">
     <div class="khead reveal">
-      <span class="kstep" data-i18n="nx.step">07 · WHAT WE'RE BUILDING NEXT</span>
+      <span class="kstep" data-i18n="nx.step">06 · WHAT WE'RE BUILDING NEXT</span>
       <h2 data-i18n="nx.h">What's next.</h2>
       <p data-i18n="nx.p">We build in the open. Here's what we're working on — the order can shift based on what you ask for.</p>
     </div>
@@ -488,13 +719,17 @@ section.block{padding:70px 0}
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2 data-i18n="ct.h">Stay in the loop.</h2>
-    <p data-i18n="ct.p">Tell us what you're building and where it hurts. We'll point you to the right tools and let you know when the next piece ships.</p>
+    <h2 data-i18n="ct.h">Three ways to start.</h2>
+    <p data-i18n="ct.p">Pick what fits. Each option opens a pre-filled email to our team; we reply there.</p>
+    <div class="ct-grid">
+      <a class="ct-card" data-mail="a" href="mailto:adrian@techflowtm.ro"><h4 data-i18n="ct.a.t">Discuss your operational requirements</h4><p data-i18n="ct.a.p">Describe how your teams work and what each role needs. We reply by email.</p><span class="go" data-i18n="ct.go">Opens an email to adrian@techflowtm.ro →</span></a>
+      <a class="ct-card" data-mail="b" href="mailto:adrian@techflowtm.ro"><h4 data-i18n="ct.b.t">Request a product preview</h4><p data-i18n="ct.b.p">Tell us which product interests you. We reply with what can be shown today.</p><span class="go" data-i18n="ct.go">Opens an email to adrian@techflowtm.ro →</span></a>
+      <a class="ct-card" data-mail="c" href="mailto:adrian@techflowtm.ro"><h4 data-i18n="ct.c.t">Join the notification list</h4><p data-i18n="ct.c.p">One email when a new tool or module becomes available. Nothing else.</p><span class="go" data-i18n="ct.go">Opens an email to adrian@techflowtm.ro →</span></a>
+    </div>
     <div class="links">
-      <a class="clink" href="mailto:adrian@techflowtm.ro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> adrian@techflowtm.ro</a>
-      <!-- LINK: fill in the real URLs when the store/profile are live -->
-      <a class="clink" href="#" data-link="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12l2 7-8 13L4 9z"/></svg> <span data-i18n="ct.store">The store</span></a>
-      <a class="clink" href="#" data-link="linkedin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4"/></svg> LinkedIn</a>
+      <!-- LINK: store and LinkedIn stay hidden until the real URLs exist; remove `hidden` and fill href then -->
+      <a class="clink" href="#" data-link="store" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12l2 7-8 13L4 9z"/></svg> <span data-i18n="ct.store">The store</span></a>
+      <a class="clink" href="#" data-link="linkedin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4"/></svg> LinkedIn</a>
     </div>
     <div class="foot">
       <span data-i18n="ct.foot">© <span id="yr"></span> TechFlow™ · Timișoara, Romania · BUILD. FLOW. GROW.</span>
@@ -529,21 +764,21 @@ const I18N={
   "now.lead":"Fundația financiară și operațională a unui proiect, într-un singur fișier structurat. Cantități, buget, finanțări, facturi, plăți și cashflow — toate legate, toate calculate. Pentru cei care încă își gestionează finanțele proiectelor în fișiere Excel separate.",
   "now.b1":"Listă de cantități, buget și deviz estimativ într-o structură legată","now.b2":"Facturi, încasări și plăți, surse de finanțare și cashflow","now.b3":"Mai multe proiecte alături, cu situații de lucrări și vizibilitate clară asupra banilor","now.b4":"Construit ca bază de date: începi în Excel sau Google Sheets, cu o structură gândită să crească spre interfețe HTML, produse de sine stătătoare și aplicații personalizate",
   "now.join":"Pune-mă pe listă →","now.preview":"Cere o previzualizare",
-  "mock.topay":"De plătit","mock.profit":"Profit","mock.missing":"Lipsă","mock.budget":"Buget total","mock.paid":"Plătit","mock.inv":"Facturi emise","mock.left":"Rest de plată",
+  
   "tool.step":"02 · UNELTE „CUMPERI O DATĂ”","tool.h":"Calculatoare și dashboard-uri de luat cu tine.",
-  "tool.p":"Un singur fișier care rulează în orice browser. Fără instalare, fără cont, fără internet după ce îl ai. Îl deschizi și lucrezi. Pachetul Excel a fost primul — o familie întreagă e pe drum.",
+  "tool.p":"Calculatoare și dashboard-uri single-file, gândite să ruleze în orice browser, fără instalare și fără cont. Pachetul Excel a fost primul — o familie întreagă e pe drum.",
   "tool.c1tag":"Live","tool.c1p":"Banii proiectului, calculați automat. Produsul-fanion, disponibil acum.","tool.c1a":"Vezi mai sus ↑",
   "tool.c2t":"Calculator deviz rapid","tool.c2p":"Cantități × prețuri unitare → deviz și ofertă, într-un ecran.",
   "tool.c3t":"Măsurători pe plan","tool.c3p":"Suprafețe, perimetre și volume dintr-un plan, fără erori de mână.",
   "app.step":"03 · APLICAȚII DE SINE STĂTĂTOARE","app.h":"Aplicații complete pentru un domeniu întreg.",
-  "app.p":"Pasul de după o unealtă: o aplicație care acoperă un domeniu cap-coadă. Construcțiile și managementul de proiect sunt domeniile unde experiența noastră e cea mai adâncă; aceeași logică se aplică oricărei organizații bazate pe proiecte.",
-  "app.g1":"Construcții & management de proiect · expertiza de bază","app.g2":"Alte domenii · urmează",
+  "app.p":"Pasul de după o unealtă: o aplicație care acoperă un domeniu cap-coadă. Construcțiile și managementul de proiect sunt punctul nostru de plecare; aceeași logică se poate extinde la alte organizații bazate pe proiecte și operațiuni.",
+  "app.g1":"Primul domeniu în dezvoltare: construcții & management de proiect","app.g2":"Domenii viitoare",
   "app.a1t":"Managementul proiectului","app.a1p":"Un loc pentru buget, situații de lucrări, plăți și documente — toate legate.",
   "app.a2t":"Ofertare & cantități","app.a2p":"De la lista de cantități la oferta trimisă clientului, într-un flux controlat.",
   "app.a3t":"Dezvoltare imobiliară","app.a3p":"Fezabilitate, cashflow și profit pe un proiect de dezvoltare, dintr-un ecran.",
   "app.b1t":"Alege domeniul","app.b1p":"Aceeași rigoare, un alt domeniu. Modelul se repetă oriunde e haos operațional.",
-  "app.b2t":"Spune-ne ce te doare","app.b2p":"Domeniul următor îl alegem după cine are cea mai mare nevoie. Poate fi al tău.",
-  "app.b3t":"Construit la comandă","app.b3p":"Un domeniu nou devine o aplicație nouă. Harta e aceeași; conținutul, al tău.",
+  "app.b2t":"Spune-ne de ce au nevoie operațiunile tale","app.b2p":"Domeniul următor îl alegem după cine are cea mai mare nevoie. Poate fi al tău.",
+  "app.b3t":"Proiectat în jurul nevoilor tale","app.b3p":"Un domeniu nou devine o aplicație nouă. Harta e aceeași; conținutul, al tău.",
   "mod.step":"04 · MODULE DE MANAGEMENT","mod.h":"Fiecare mod de a gestiona execuția proiectului — o aplicație.",
   "mod.p":"Gantt, grafice de execuție, linia de balanță, Last Planner. Nu le îngropăm într-un meniu: fiecare metodă e o aplicație dedicată, făcută ca lumea, pe care o iei separat când ai nevoie.",
   "mod.m1t":"Grafic Gantt","mod.m1p":"Activități, durate, dependențe și drumul critic — graficul care-ți spune dacă ești în grafic.",
@@ -567,26 +802,230 @@ const I18N={
   "ab.q1t":"Multe discipline","ab.q1p":"Arhitectură, inginerie, execuție, finanțe, achiziții și calitate — într-un singur mod de gândire.",
   "ab.q2t":"Gândire sistemică","ab.q2p":"Vedem cum se leagă problemele și construim sisteme care țin.",
   "ab.q3t":"Date & automatizare","ab.q3p":"Sisteme digitale, structuri de date și automatizare care transformă know-how-ul în unelte pe care le poate folosi oricine.",
-  "nx.step":"07 · CE CONSTRUIM ÎN CONTINUARE","nx.h":"Ce urmează.",
+  "nx.step":"06 · CE CONSTRUIM ÎN CONTINUARE","nx.h":"Ce urmează.",
   "nx.p":"Construim în văzul tuturor. Iată pe ce lucrăm — ordinea se poate schimba după ce ne cereți voi.",
   "nx.1t":"Familia de calculatoare „cumperi o dată”","nx.1p":"Deviz rapid, măsurători pe plan și alte unelte single-file, în continuarea pachetului Excel.",
   "nx.2t":"Primele module de management ca aplicații dedicate","nx.2p":"Gantt și grafice de execuție, fiecare făcut să stea singur în picioare.",
   "nx.3t":"Aplicația de construcții cap-coadă","nx.3p":"Domeniul pe care-l cunoaștem cel mai bine, acoperit de la ofertă la situație de lucrări.",
   "nx.4t":"Primul ecosistem custom pentru o firmă reală","nx.4p":"Dovada că modelul funcționează dincolo de unelte: un sistem construit în jurul unui business.",
-  "ct.h":"Rămâi pe fir.","ct.p":"Spune-ne ce construiești și unde te doare. Îți arătăm uneltele potrivite și te anunțăm când apare piesa următoare.",
+  "ct.h":"Trei moduri de a începe.","ct.p":"Alege ce ți se potrivește. Fiecare opțiune deschide un email precompletat către echipa noastră; răspundem acolo.",
   "ct.store":"Magazinul","ct.foot":"© <span id=\"yr\"></span> TechFlow™ · Timișoara, România · BUILD. FLOW. GROW."
  }
 };
 // snapshot EN originals as default dictionary
 document.querySelectorAll('[data-i18n]').forEach(el=>{I18N.en[el.getAttribute('data-i18n')]=el.innerHTML;});
+
+// ---- iteration 2: new strings (EN, RO) ----
+const D={
+ 'd.t':['Interactive preview','Previzualizare interactivă'],
+ 'd.flag':['Concept preview · fictional data','Previzualizare concept · date fictive'],
+ 'd.note':['Illustrative interface showing the direction of the structure. Figures are invented and reconcile only inside this demo; not every view exists in the current file. Amounts in thousands of EUR.','Interfață ilustrativă care arată direcția structurii. Cifrele sunt inventate și se reconciliază doar în acest demo; nu toate vederile există în fișierul actual. Sume în mii EUR.'],
+ 'd.hint':['Click a figure or a row to see how it is calculated.','Apasă pe o cifră sau pe un rând ca să vezi cum se calculează.'],
+ 'd.p1':['Residential block A','Bloc rezidențial A'],'d.p2':['Office fit-out','Amenajare birouri'],'d.p3':['Retail unit','Spațiu comercial'],
+ 'd.t.ov':['Overview','Sinteză'],'d.t.inv':['Invoices & payments','Facturi și plăți'],'d.t.cf':['Cashflow','Cashflow'],'d.t.fp':['Funding & profit','Finanțare și profit'],'d.t.all':['All projects','Toate proiectele'],
+ 'd.k.b':['Budget estimate','Estimare buget'],'d.k.c':['Committed (approved)','Angajat (aprobat)'],'d.k.a':['Actual cost','Cost efectiv'],'d.k.r':['Remaining budget','Rest de buget'],
+ 'd.f.b':['The estimated total budget for the project.','Bugetul total estimat al proiectului.'],
+ 'd.f.c':['Value of approved contracts and orders.','Valoarea contractelor și comenzilor aprobate.'],
+ 'd.f.a':['Work and supplies already invoiced to the project.','Lucrări și furnituri deja facturate proiectului.'],
+ 'd.f.r':['Budget estimate − actual cost.','Estimare buget − cost efectiv.'],
+ 'd.u.h':['How the estimate is used','Cum e folosită estimarea'],
+ 'd.l.a':['Actual cost','Cost efectiv'],'d.l.c':['Committed, not yet incurred','Angajat, neefectuat încă'],'d.l.u':['Not yet committed','Neangajat încă'],
+ 'd.cat.h':['Estimate by category','Estimare pe categorii'],'d.col.cat':['Category','Categorie'],'d.col.e':['Estimate','Estimare'],'d.col.a':['Actual','Efectiv'],'d.col.r':['Remaining','Rest'],'d.tot':['Total','Total'],
+ 'd.c1':['Structure','Structură'],'d.c2':['Envelope','Anvelopă'],'d.c3':['MEP installations','Instalații'],'d.c4':['Finishes','Finisaje'],'d.c5':['External works','Lucrări exterioare'],'d.c6':['Preliminaries','Organizare șantier'],
+ 'd.inv.in':['Incoming (client)','Încasări (client)'],'d.inv.out':['Outgoing (suppliers)','Plăți (furnizori)'],
+ 'd.inv.is':['Invoiced','Facturat'],'d.inv.co':['Collected','Încasat'],'d.inv.re':['Receivable','De încasat'],'d.inv.ac':['Actual cost','Cost efectiv'],'d.inv.pa':['Paid','Plătit'],'d.inv.py':['Payable','De plătit'],
+ 'd.inv.net':['Net cash position (collected − paid)','Poziția netă de cash (încasat − plătit)'],
+ 'd.cf.t':['Monthly cash in / out, with cumulative net','Încasări / plăți lunare, cu net cumulat'],'d.cf.in':['Cash in','Încasări'],'d.cf.out':['Cash out','Plăți'],'d.cf.cum':['Cumulative net (end of month)','Net cumulat (sfârșit de lună)'],'d.cf.m':['M','L'],
+ 'd.fp.t':['Funding sources (cover the budget estimate)','Surse de finanțare (acoperă estimarea bugetului)'],'d.fp.eq':['Equity','Capital propriu'],'d.fp.lo':['Bank loan','Credit bancar'],'d.fp.ad':['Client advances','Avansuri clienți'],
+ 'd.fp.s':['Sales contract','Contract de vânzare'],'d.fp.e':['Forecast cost at completion','Cost estimat la final'],'d.fp.pr':['Forecast profit','Profit estimat'],'d.fp.mg':['Margin','Marjă'],
+ 'd.f.s':['Value of the signed sale contract.','Valoarea contractului de vânzare semnat.'],'d.f.e':['Actual cost plus the forecast of what remains.','Costul efectiv plus estimarea a ce a mai rămas.'],'d.f.pr':['Sales contract − forecast cost.','Contract de vânzare − cost estimat.'],'d.f.mg':['Forecast profit ÷ sales contract.','Profit estimat ÷ contract de vânzare.'],
+ 'd.all.p':['Project','Proiect'],'d.all.b':['Estimate','Estimare'],'d.all.a':['Actual','Efectiv'],'d.all.n':['Net cash','Net cash'],'d.all.pr':['Forecast profit','Profit estimat'],'d.all.u':['Estimate used','Estimare folosită'],'d.all.tot':['Portfolio total','Total portofoliu'],'d.all.open':['Open this project →','Deschide proiectul →'],
+ 'eco.t':['Ecosystem in action','Ecosistemul în acțiune'],'eco.c':['Concept','Concept'],'eco.hub':['Project data','Datele proiectului'],
+ 'eco.n1':['Finance','Finanțe'],'eco.n2':['Procurement','Achiziții'],'eco.n3':['Execution','Execuție'],'eco.n4':['Management','Management'],
+ 'eco.s1':['1 tool','O unealtă'],'eco.s2':['Connected tools','Unelte conectate'],'eco.s3':['Integrated app','Aplicație integrată'],'eco.s4':['Custom system','Sistem custom'],
+ 'eco.e1':['One tool: a project’s money, calculated','O unealtă: banii unui proiect, calculați'],
+ 'eco.e2':['Purchase order → budget control updated','Comandă de achiziție → controlul bugetului actualizat'],
+ 'eco.e3':['Invoice approved → cashflow and dashboard updated','Factură aprobată → cashflow și dashboard actualizate'],
+ 'eco.e4':['Site progress update → progress report','Update de execuție → raport de progres'],
+ 'card.ask':['Ask for a preview →','Cere o previzualizare →'],'card.talk':['Talk to us →','Vorbește cu noi →'],
+ 'pv.lab':['Concept preview · fictional data','Previzualizare concept · date fictive'],
+ 'pv.e1':['Concrete (m³)','Beton (m³)'],'pv.e2':['Rebar (kg)','Armătură (kg)'],'pv.e3':['Formwork (m²)','Cofraj (m²)'],'pv.e4':['Estimate (EUR)','Deviz (EUR)'],'pv.e5':['Quote, +12% margin','Ofertă, +12% marjă'],
+ 'pv.m1':['Wall height','Înălțime pereți'],'pv.ma':['Area','Suprafață'],'pv.mp':['Perimeter','Perimetru'],'pv.mw':['Walls','Pereți'],'pv.mv':['Volume','Volum'],
+ 'pv.g1':['Excavation','Săpătură'],'pv.g2':['Foundations','Fundații'],'pv.g3':['Structure','Structură'],'pv.g4':['Envelope','Anvelopă'],'pv.g5':['Fit-out','Finisaje'],'pv.g6':['Handover','Predare'],
+ 'pv.gw1':['Week 1','Săpt. 1'],'pv.gw2':['Week 20','Săpt. 20'],'pv.gc':['Show critical path','Arată drumul critic'],'pv.gc2':['Hide critical path','Ascunde drumul critic'],
+ 'pv.gn':['Finish-to-start dependencies; dark fill = progress; dashed = float.','Dependențe final-la-start; umplere închisă = progres; punctat = rezervă.'],
+ 'pv.lb':['Masonry crew works faster','Echipa de zidărie lucrează mai repede'],'pv.lb2':['Back to normal pace','Înapoi la ritmul normal'],
+ 'pv.lc':['⚠ Clash: masonry catches up with structure at floor 5.','⚠ Ciocnire: zidăria prinde structura la etajul 5.'],'pv.ln':['Crews keep their distance: masonry trails structure by 2 weeks.','Echipele păstrează distanța: zidăria urmează structura cu 2 săptămâni.'],
+ 'pv.fl':['floor','etaj'],'pv.wk':['week','săpt.'],'pv.cs':['Structure','Structură'],'pv.cm':['Masonry','Zidărie'],'pv.cf':['Finishes','Finisaje'],
+ 'pv.l0':['Weekly commitments · tick what was completed','Angajamente săptămânale · bifează ce s-a făcut'],'pv.l1':['Pour slab, level 3','Turnare planșeu, nivel 3'],'pv.l2':['Install rebar, level 4','Montaj armătură, nivel 4'],'pv.l3':['Deliver facade panels','Livrare panouri fațadă'],'pv.l4':['Approve MEP shop drawings','Aprobare desene de execuție instalații'],'pv.l5':['Close wall openings, level 2','Închidere goluri, nivel 2'],'pv.lp':['Plan completed','Plan realizat'],
+ 'pvi.p':['Products & tools','Produse și unelte'],'pvi.ps':['What TechFlow builds','Ce construiește TechFlow'],'pvi.i':['Industries & domains','Industrii și domenii'],'pvi.is':['Where it applies','Unde se aplică'],
+ 'pvi.c1':['Financial management','Management financiar'],'pvi.c2':['Calculators','Calculatoare'],'pvi.c3':['Dashboards','Dashboard-uri'],'pvi.c4':['Planning (Gantt, schedules)','Planificare (Gantt, grafice)'],'pvi.c5':['Procurement','Achiziții'],'pvi.c6':['Reporting','Raportare'],'pvi.c7':['Management modules','Module de management'],
+ 'pvi.d1':['Construction & project management','Construcții & management de proiect'],'pvi.d2':['Real estate development','Dezvoltare imobiliară'],'pvi.d3':['Other project- and operations-based industries','Alte industrii bazate pe proiecte și operațiuni'],
+ 'pvi.t1':['First domain in development','Primul domeniu în dezvoltare'],'pvi.t2':['In development','În dezvoltare'],'pvi.t3':['Future extension','Extindere viitoare'],
+ 'pvi.n':['Construction is where we start, not where the brand stops. A domain listed here is not a promise that it is supported today.','Construcțiile sunt punctul de plecare, nu limita brandului. Un domeniu listat aici nu înseamnă că e deja susținut azi.'],
+ 'ed.h':['One central data structure. Only the modules you need.','O structură centrală de date. Doar modulele de care ai nevoie.'],
+ 'ed.p':['Each team works in its own tool; what one records reaches the others through shared project data. Pick a level to see how the combination changes.','Fiecare echipă lucrează în unealta ei; ce înregistrează una ajunge la celelalte prin datele comune ale proiectului. Alege un nivel ca să vezi cum se schimbă combinația.'],
+ 'ed.flag':['Concept · not all modules exist today','Concept · nu toate modulele există azi'],
+ 'ed.l1':['1 tool','O unealtă'],'ed.l2':['Several independent tools','Mai multe unelte independente'],'ed.l3':['Connected modules','Module conectate'],'ed.l4':['Integrated app','Aplicație integrată'],'ed.l5':['Custom operating system','Sistem de operare personalizat'],
+ 'ed.d1':['One tool for one need — for example a project’s money. It starts alone; nothing else is required.','O singură unealtă pentru o singură nevoie — de exemplu banii unui proiect. Pornește singură; nu e nevoie de nimic altceva.'],
+ 'ed.d2':['Several tools, each used on its own. They do not share data; each team keeps its own file.','Mai multe unelte, fiecare folosită separat. Nu împart date; fiecare echipă își păstrează fișierul.'],
+ 'ed.d3':['Modules connected through shared project data: an order in one reaches the budget in another.','Module conectate prin datele comune ale proiectului: o comandă dintr-unul ajunge în bugetul altuia.'],
+ 'ed.d4':['One application where every area works on the same central data.','O singură aplicație în care fiecare zonă lucrează pe aceleași date centrale.'],
+ 'ed.d5':['A system built around how your company is structured: your roles, your flows, your reports.','Un sistem construit pe structura firmei tale: rolurile, fluxurile și rapoartele tale.'],
+ 'ed.hub':['Central project & business data','Date centrale proiect & business'],
+ 'ed.n.mgmt':['Management & Reporting','Management & Raportare'],'ed.n.fin':['Finance & Accounting','Finanțe & Contabilitate'],'ed.n.eng':['Engineering & Estimating','Inginerie & Ofertare'],'ed.n.proc':['Procurement & Contracts','Achiziții & Contracte'],'ed.n.pm':['Project Management','Management de proiect'],'ed.n.exec':['Execution & Quality','Execuție & Calitate'],'ed.n.docs':['Documents & Administration','Documente & Administrare'],
+ 'ed.fl':['Click a flow to highlight the areas it touches','Apasă pe un flux ca să vezi zonele implicate'],
+ 'ed.ft1':['Procurement to dashboard','De la achiziție la dashboard'],'ed.ft2':['Execution to financial report','De la execuție la raportul financiar'],
+ 'ed.f1':['Procurement|Orders|Financial commitments|Budget control|Cashflow|Management dashboard','Achiziții|Comenzi|Angajamente financiare|Control buget|Cashflow|Dashboard management'],
+ 'ed.f2':['Execution|Progress measurements|Work valuations|Invoices|Payments|Financial reporting','Execuție|Măsurători de progres|Evaluări de lucrări|Facturi|Plăți|Raportare financiară'],
+ 'ed.note':['Not every client needs every module. TechFlow identifies the need and proposes the right combination. The areas shown are what we design for; they do not all exist yet and are not all integrated today.','Nu orice client are nevoie de toate modulele. TechFlow identifică nevoia și propune combinația potrivită. Zonele afișate sunt ce proiectăm; nu există încă toate și nu sunt toate integrate azi.'],
+ 'ct.go':['Opens an email to adrian@techflowtm.ro →','Deschide un email către adrian@techflowtm.ro →'],
+ 'ct.a.t':['Discuss your operational requirements','Discută cerințele operaționale ale firmei'],'ct.a.p':['Describe how your teams work and what each role needs. We reply by email.','Descrie cum lucrează echipele tale și ce are nevoie fiecare rol. Răspundem prin email.'],
+ 'ct.b.t':['Request a product preview','Cere o previzualizare de produs'],'ct.b.p':['Tell us which product interests you. We reply with what can be shown today.','Spune-ne ce produs te interesează. Răspundem cu ce se poate arăta azi.'],
+ 'ct.c.t':['Join the notification list','Înscrie-te pe lista de notificări'],'ct.c.p':['One email when a new tool or module becomes available. Nothing else.','Un email când apare o unealtă sau un modul nou. Atât.'],
+ 'mail.a.s':['TechFlow — operational requirements','TechFlow — cerințe operaționale'],'mail.a.b':['Hello,\n\nCompany / activity:\nRoles involved:\nWhat we need to manage:\n','Bună ziua,\n\nFirma / activitatea:\nRoluri implicate:\nCe avem de gestionat:\n'],
+ 'mail.b.s':['TechFlow — product preview request','TechFlow — cerere de previzualizare produs'],'mail.b.b':['Hello,\n\nProduct we would like to preview:\n','Bună ziua,\n\nProdusul pe care am dori să-l vedem:\n'],
+ 'mail.c.s':['TechFlow — notification list','TechFlow — listă de notificări'],'mail.c.b':['Hello,\n\nPlease add this address to the notification list for new tools and modules.\n','Bună ziua,\n\nVă rog să adăugați această adresă pe lista de notificări pentru unelte și module noi.\n']
+};
+Object.entries(D).forEach(([k,v])=>{I18N.en[k]=v[0];I18N.ro[k]=v[1];});
+let LANG='ro';
+const t=k=>{const v=I18N[LANG][k];return v!==undefined?v:I18N.en[k]};
+const fm=n=>(n<0?'−':'')+'€'+Math.abs(Math.round(n)).toLocaleString('en-US')+'k';
+const sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+
+// ---- PMT demo (fictional data, EUR thousands) ----
+const PR=[
+ {n:'d.p1',b:1240,c:1102,a:868,p:790,s:1480,i:1110,col:962,e:1215,f:[310,420,510],in:[120,180,210,150,170,132],out:[95,140,165,130,150,110],cb:[180,310,260,210,170,110],ca:[130,240,190,150,100,58]},
+ {n:'d.p2',b:420,c:380,a:196,p:171,s:510,i:255,col:230,e:405,f:[120,0,300],in:[40,60,70,60,0,0],out:[30,45,52,44,0,0],cb:[60,110,90,70,50,40],ca:[40,60,45,25,18,8]},
+ {n:'d.p3',b:685,c:590,a:402,p:402,s:790,i:560,col:520,e:655,f:[185,250,250],in:[60,90,110,100,90,70],out:[50,70,85,75,70,52],cb:[95,170,140,120,90,70],ca:[70,110,80,60,50,32]}
+];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const calc=p=>({rem:p.b-p.a,ci:p.c-p.a,unc:p.b-p.c,pay:p.a-p.p,rec:p.i-p.col,net:p.col-p.p,pr:p.s-p.e,mg:(p.s-p.e)/p.s*100});
+let dp=0,dtab='ov',kx={},rx={};
+const TABS=['ov','inv','cf','fp','all'];
+const kpi=(id,k,v,f,cls)=>`<button class="kpi ${cls||''}" data-k="${id}" aria-expanded="${!!kx[id]}"><div class="k">${t(k)}</div><div class="v">${v}</div><div class="f">${t(f)}</div></button>`;
+const mrow=(l,v,max)=>`<div class="mrow"><span>${t(l)}</span><div class="tr"><span style="width:${max?Math.max(0,v)/max*100:0}%"></span></div><b>${fm(v)}</b></div>`;
+function renderDemo(){
+  document.getElementById('dProj').innerHTML=PR.map((p,i)=>`<button data-p="${i}" aria-pressed="${dtab!=='all'&&i===dp}">${t(p.n)}</button>`).join('');
+  document.getElementById('dTabs').innerHTML=TABS.map(k=>`<button data-t="${k}" aria-pressed="${k===dtab}">${t('d.t.'+k)}</button>`).join('');
+  const p=PR[dp],c=calc(p); let h='';
+  if(dtab==='ov'){
+    h=`<div class="kpis">${kpi('b','d.k.b',fm(p.b),'d.f.b')}${kpi('c','d.k.c',fm(p.c),'d.f.c')}${kpi('a','d.k.a',fm(p.a),'d.f.a')}${kpi('r','d.k.r',fm(c.rem),'d.f.r','good')}</div>
+    <h5 class="dh">${t('d.u.h')}</h5>
+    <div class="sbar"><span style="width:${p.a/p.b*100}%;background:#1F3153"></span><span style="width:${c.ci/p.b*100}%;background:#3F78CC"></span><span style="width:${c.unc/p.b*100}%;background:#C4CEDA"></span></div>
+    <div class="leg"><span><i style="background:#1F3153"></i>${t('d.l.a')} ${fm(p.a)}</span><span><i style="background:#3F78CC"></i>${t('d.l.c')} ${fm(c.ci)}</span><span><i style="background:#C4CEDA"></i>${t('d.l.u')} ${fm(c.unc)}</span></div>
+    <h5 class="dh">${t('d.cat.h')}</h5>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('d.col.cat')}</th><th>${t('d.col.e')}</th><th>${t('d.col.a')}</th><th>${t('d.col.r')}</th></tr></thead><tbody>
+    ${p.cb.map((b,i)=>`<tr><td>${t('d.c'+(i+1))}</td><td class="n">${fm(b)}</td><td class="n">${fm(p.ca[i])}</td><td class="n">${fm(b-p.ca[i])}</td></tr>`).join('')}
+    <tr class="tot"><td>${t('d.tot')}</td><td class="n">${fm(sum(p.cb))}</td><td class="n">${fm(sum(p.ca))}</td><td class="n">${fm(sum(p.cb)-sum(p.ca))}</td></tr></tbody></table></div>`;
+  }else if(dtab==='inv'){
+    h=`<div class="two"><div class="pan"><h5>${t('d.inv.in')}</h5>${mrow('d.inv.is',p.i,p.i)}${mrow('d.inv.co',p.col,p.i)}${mrow('d.inv.re',c.rec,p.i)}</div>
+    <div class="pan"><h5>${t('d.inv.out')}</h5>${mrow('d.inv.ac',p.a,p.a)}${mrow('d.inv.pa',p.p,p.a)}${mrow('d.inv.py',c.pay,p.a)}</div></div>
+    <div class="kpis" style="grid-template-columns:1fr;margin-top:14px"><div class="kpi ${c.net>=0?'good':'bad'}" style="cursor:default"><div class="k">${t('d.inv.net')}</div><div class="v">${fm(c.net)}</div></div></div>`;
+  }else if(dtab==='cf'){
+    const mx=Math.max(...p.in,...p.out);let run=0;
+    h=`<h5 class="dh" style="margin-top:0">${t('d.cf.t')}</h5><div class="cols">${p.in.map((v,i)=>{run+=v-p.out[i];return `<div class="m"><div class="pair"><span style="height:${v/mx*100}%;background:#1D7549" title="${t('d.cf.in')} ${fm(v)}"></span><span style="height:${p.out[i]/mx*100}%;background:#1F3153" title="${t('d.cf.out')} ${fm(p.out[i])}"></span></div><div class="lb">${t('d.cf.m')}${i+1}</div><div class="cu">${sg(run)}</div></div>`}).join('')}</div>
+    <div class="leg"><span><i style="background:#1D7549"></i>${t('d.cf.in')} ${fm(sum(p.in))}</span><span><i style="background:#1F3153"></i>${t('d.cf.out')} ${fm(sum(p.out))}</span><span>${t('d.cf.cum')}: <b>${fm(run)}</b></span></div>`;
+  }else if(dtab==='fp'){
+    const col=['#1F3153','#3F78CC','#8AAFE2'],ks=['d.fp.eq','d.fp.lo','d.fp.ad'];
+    h=`<h5 class="dh" style="margin-top:0">${t('d.fp.t')}</h5><div class="sbar">${p.f.map((v,i)=>`<span style="width:${v/p.b*100}%;background:${col[i]}"></span>`).join('')}</div>
+    <div class="leg">${p.f.map((v,i)=>`<span><i style="background:${col[i]}"></i>${t(ks[i])} ${fm(v)}</span>`).join('')}</div>
+    <div class="kpis" style="margin-top:18px">${kpi('s','d.fp.s',fm(p.s),'d.f.s')}${kpi('e','d.fp.e',fm(p.e),'d.f.e')}${kpi('pr','d.fp.pr',fm(c.pr),'d.f.pr','good')}${kpi('mg','d.fp.mg',c.mg.toFixed(1)+'%','d.f.mg','good')}</div>`;
+  }else{
+    const T={b:sum(PR.map(x=>x.b)),a:sum(PR.map(x=>x.a)),n:sum(PR.map(x=>calc(x).net)),pr:sum(PR.map(x=>calc(x).pr))};
+    h=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('d.all.p')}</th><th>${t('d.all.b')}</th><th>${t('d.all.a')}</th><th>${t('d.all.n')}</th><th>${t('d.all.pr')}</th><th>${t('d.all.u')}</th></tr></thead><tbody>
+    ${PR.map((x,i)=>{const cc=calc(x);return `<tr class="row" data-r="${i}"><td>${rx[i]?'▾':'▸'} ${t(x.n)}</td><td class="n">${fm(x.b)}</td><td class="n">${fm(x.a)}</td><td class="n">${fm(cc.net)}</td><td class="n">${fm(cc.pr)}</td><td><span class="bar"><span style="width:${x.a/x.b*100}%"></span></span> ${Math.round(x.a/x.b*100)}%</td></tr>`+(rx[i]?`<tr class="det"><td colspan="6">${t('d.inv.re')}: <b>${fm(cc.rec)}</b> · ${t('d.inv.py')}: <b>${fm(cc.pay)}</b> · ${t('d.fp.mg')}: <b>${cc.mg.toFixed(1)}%</b> · ${t('d.k.r')}: <b>${fm(cc.rem)}</b><br><button class="lk" data-open="${i}">${t('d.all.open')}</button></td></tr>`:'')}).join('')}
+    <tr class="tot"><td>${t('d.all.tot')}</td><td class="n">${fm(T.b)}</td><td class="n">${fm(T.a)}</td><td class="n">${fm(T.n)}</td><td class="n">${fm(T.pr)}</td><td>${Math.round(T.a/T.b*100)}%</td></tr></tbody></table></div>`;
+  }
+  document.getElementById('dBody').innerHTML=h;
+}
+document.getElementById('pmtdemo').addEventListener('click',e=>{
+  const b=e.target.closest('button,tr.row'); if(!b) return;
+  if(b.dataset.p!==undefined){dp=+b.dataset.p;if(dtab==='all')dtab='ov';}
+  else if(b.dataset.t){dtab=b.dataset.t;}
+  else if(b.dataset.k){kx[b.dataset.k]=!kx[b.dataset.k];}
+  else if(b.dataset.open!==undefined){dp=+b.dataset.open;dtab='ov';}
+  else if(b.dataset.r!==undefined){rx[b.dataset.r]=!rx[b.dataset.r];}
+  else return;
+  renderDemo();
+});
+
+// ---- hero: ecosystem in action ----
+const EV=[[[1],'eco.e1',0],[[2,1],'eco.e2',1],[[1,4],'eco.e3',2],[[3,4],'eco.e4',3]];
+let ei=0;
+function ecoShow(){
+  const [ns,k,st]=EV[ei%4];
+  document.querySelectorAll('#eco .en').forEach(e=>e.classList.toggle('on',ns.includes(+e.dataset.n)));
+  document.querySelectorAll('#eco line').forEach(l=>l.classList.toggle('on',ns.includes(+l.dataset.n)));
+  document.querySelectorAll('#ecoProg i').forEach((e,i)=>e.classList.toggle('on',i<=st));
+  document.getElementById('ecoEv').textContent=t(k);
+}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{ei++;ecoShow()},3400);
+
+// ---- ecosystem diagram ----
+const NODES=['mgmt','fin','pm','eng','exec','proc','docs'];
+const LV={1:['fin'],2:['fin','eng','proc'],3:['fin','eng','proc','pm'],4:NODES,5:NODES};
+const FL={1:['proc','fin','mgmt'],2:['exec','eng','fin','mgmt']};
+let lv=3,fl=0;
+function renderDia(){
+  document.getElementById('edLv').innerHTML=[1,2,3,4,5].map(i=>`<button data-lv="${i}" aria-pressed="${i===lv}">${t('ed.l'+i)}</button>`).join('');
+  document.getElementById('edDesc').textContent=t('ed.d'+lv);
+  document.querySelectorAll('#edMap .edn').forEach(n=>{n.classList.toggle('on',LV[lv].includes(n.dataset.k));n.classList.toggle('hl',!!fl&&FL[fl].includes(n.dataset.k))});
+  document.querySelectorAll('#edMap line').forEach(l=>l.classList.toggle('on',lv>=3&&LV[lv].includes(l.dataset.k)));
+  document.getElementById('edHub').classList.toggle('os',lv===5);
+  document.getElementById('edFlows').innerHTML=[1,2].map(i=>`<button class="ed-flow" data-f="${i}" aria-pressed="${fl===i}"><b>${t('ed.ft'+i)}</b>${t('ed.f'+i).split('|').map(x=>`<span class="c">${x}</span>`).join('<span class="a">→</span>')}</button>`).join('');
+}
+document.getElementById('ecodia').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.lv){lv=+b.dataset.lv}else if(b.dataset.f){fl=fl===+b.dataset.f?0:+b.dataset.f}else return;
+  renderDia();
+});
+
+// ---- concept previews on cards ----
+const nf=n=>Math.round(n).toLocaleString('en-US');
+function est(){
+  let T=0;document.querySelectorAll('#pvEst input').forEach(i=>{const v=(+i.value||0)*parseFloat(i.dataset.q);T+=v;i.closest('tr').querySelector('.s').textContent=nf(v)});
+  document.getElementById('estT').textContent=nf(T);document.getElementById('estQ').textContent=nf(T*1.12);
+}
+document.querySelectorAll('#pvEst input').forEach(i=>i.addEventListener('input',est));
+const PTS=[[0,0],[8,0],[8,3],[5,3],[5,6],[0,6]];
+function mea(){
+  let A=0,Pm=0;PTS.forEach((p,i)=>{const q=PTS[(i+1)%PTS.length];A+=p[0]*q[1]-q[0]*p[1];Pm+=Math.hypot(q[0]-p[0],q[1]-p[1])});A=Math.abs(A)/2;
+  const h=+document.getElementById('meaH').value;
+  document.getElementById('meaHv').textContent=h.toFixed(1)+' m';
+  document.getElementById('meaA').textContent=A.toFixed(1)+' m²';
+  document.getElementById('meaR').innerHTML=`${t('pv.ma')} ${A.toFixed(1)} m² · ${t('pv.mp')} ${Pm.toFixed(1)} m<br>${t('pv.mw')} ${(Pm*h).toFixed(1)} m² · ${t('pv.mv')} ${(A*h).toFixed(1)} m³`;
+}
+document.getElementById('meaH').addEventListener('input',mea);
+document.getElementById('gCrit').addEventListener('click',e=>{const on=document.getElementById('pvGantt').classList.toggle('crit');e.currentTarget.setAttribute('aria-pressed',on);gBtn()});
+function gBtn(){const on=document.getElementById('pvGantt').classList.contains('crit');document.getElementById('gCrit').textContent=t(on?'pv.gc2':'pv.gc')}
+let fast=false;
+function lob(){
+  const X=w=>28+w*14.5,Y=f=>130-f*14.5,C=[['pv.cs',0,1,'#2C5A9E'],['pv.cm',2,fast?.6:1,'#C77D1A'],['pv.cf',5,1,'#1D7549']];
+  let g=`<line x1="28" y1="130" x2="232" y2="130" stroke="#C4CEDA"/><line x1="28" y1="10" x2="28" y2="130" stroke="#C4CEDA"/><text x="232" y="144" font-size="9" fill="#7B8594" text-anchor="end">${t('pv.wk')}</text><text x="32" y="14" font-size="9" fill="#7B8594">${t('pv.fl')}</text>`;
+  C.forEach(c=>{g+=`<line x1="${X(c[1])}" y1="${Y(0)}" x2="${X(c[1]+c[2]*8)}" y2="${Y(8)}" stroke="${c[3]}" stroke-width="2.5"/><text x="${X(c[1]+c[2]*8)+3}" y="${Y(8)+3}" font-size="9" fill="${c[3]}">${t(c[0])}</text>`});
+  const m=C[1];if(fast){const f=m[1]/(1-m[2]);g+=`<circle cx="${X(f)}" cy="${Y(f)}" r="6" fill="none" stroke="#B2362E" stroke-width="2"/>`}
+  document.getElementById('lobSvg').innerHTML=g;
+  document.getElementById('lobMsg').innerHTML=t(fast?'pv.lc':'pv.ln');document.getElementById('lobMsg').style.color=fast?'var(--bad)':'var(--ink2)';
+  document.getElementById('lobBtn').textContent=t(fast?'pv.lb2':'pv.lb');
+}
+document.getElementById('lobBtn').addEventListener('click',e=>{fast=!fast;e.currentTarget.setAttribute('aria-pressed',fast);lob()});
+function ppc(){const cb=[...document.querySelectorAll('#pvLp input')];const n=cb.filter(x=>x.checked).length,p=Math.round(n/cb.length*100);document.getElementById('ppcB').style.width=p+'%';document.getElementById('ppcV').textContent=n+'/'+cb.length+' · '+p+'%'}
+document.querySelectorAll('#pvLp input').forEach(i=>i.addEventListener('change',ppc));
+
+function setMail(){
+  document.querySelectorAll('[data-mail]').forEach(a=>{const k=a.dataset.mail;a.href='mailto:adrian@techflowtm.ro?subject='+encodeURIComponent(t('mail.'+k+'.s'))+'&body='+encodeURIComponent(t('mail.'+k+'.b'))});
+}
+function renderAll(){renderDemo();renderDia();ecoShow();est();mea();gBtn();lob();ppc();setMail();}
 function setLang(l){
-  document.documentElement.lang=l;
+  LANG=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k=el.getAttribute('data-i18n'); const v=I18N[l][k];
     if(v!==undefined) el.innerHTML=v;
   });
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
   const y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+  renderAll();
   try{localStorage.setItem('tf_lang',l);}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
