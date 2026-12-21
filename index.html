@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechFlow — Digital tools for construction</title>
+<meta name="description" content="TechFlow builds a whole ecosystem of digital tools for construction — from buy-once spreadsheets and calculators, to standalone apps, to custom systems that run an entire business. BUILD. FLOW. GROW.">
+<link rel="icon" href="assets/logo-square.png">
+<style>
+:root{
+  --navy:#141C28; --navy-2:#1C232D; --navy-3:#1F3153; --band:#2B3D5D;
+  --bg:#EEF2F7; --card:#FFFFFF; --soft:#E6EEF8;
+  --ink:#141C28; --ink2:#4D5868; --ink3:#7B8594;
+  --accent:#2C5A9E; --accent-2:#3F78CC; --accent-ink:#8AAFE2;
+  --ln:#D5DCE5; --ln2:#C4CEDA;
+  --good:#1D7549; --good-s:#E8F1EC; --warn:#9A6212; --bad:#B2362E; --bad-s:#FAEDEB;
+  --r:14px; --rs:9px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(15,25,45,.06),0 8px 24px rgba(15,25,45,.06);
+  --shadow-lg:0 2px 4px rgba(15,25,45,.08),0 18px 46px rgba(15,25,45,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(20,28,40,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px;color:#fff;font-size:15px}
+.nav .brand img{width:30px;height:30px;border-radius:7px}
+.nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.nav .links a{color:#B9C4D6;font-size:13.5px;padding:7px 11px;border-radius:8px;transition:.15s;white-space:nowrap}
+.nav .links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav .cta{background:var(--accent-2);color:#fff!important;font-weight:600}
+.nav .cta:hover{background:#548ae0!important}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.2);border-radius:8px;overflow:hidden;margin-left:6px}
+.lang button{font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.5px;background:transparent;color:#9FB2CE;border:none;padding:6px 10px;cursor:pointer;transition:.15s}
+.lang button.on{background:var(--accent-2);color:#fff}
+.menu-btn{display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:40px;height:38px;border-radius:9px;font-size:18px;cursor:pointer}
+
+/* HERO */
+.hero{background:radial-gradient(1200px 600px at 70% -10%,#26406b 0%,var(--navy) 55%);color:#EDF2F9;position:relative;overflow:hidden;padding:72px 0 80px}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask:radial-gradient(900px 500px at 75% 10%,#000,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-ink);border:1px solid rgba(138,175,226,.3);background:rgba(138,175,226,.08);padding:6px 13px;border-radius:999px;font-weight:600}
+.hero h1{font-size:clamp(31px,5.6vw,54px);line-height:1.09;font-weight:800;letter-spacing:-.5px;margin:22px 0 0;max-width:18ch}
+.hero h1 .hl{color:var(--accent-ink)}
+.hero .lede{font-size:clamp(16px,2.3vw,20px);color:#B9C4D6;margin-top:20px;max-width:62ch}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:600;padding:13px 22px;border-radius:11px;cursor:pointer;border:1px solid transparent;transition:.18s;line-height:1}
+.btn-primary{background:var(--accent-2);color:#fff}.btn-primary:hover{background:#548ae0;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#EDF2F9;border-color:rgba(255,255,255,.22)}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.trust{margin-top:36px;display:flex;gap:34px;flex-wrap:wrap}
+.trust .t .n{font-family:var(--mono);font-size:26px;font-weight:700;color:#fff;letter-spacing:-.5px}
+.trust .t .l{font-size:13px;color:#9FB2CE;margin-top:2px}
+.tagline{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;color:#9FB2CE;font-weight:700;letter-spacing:3px;font-size:13px}
+.tagline span{position:relative}
+.tagline span:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:5px;height:5px;background:var(--accent-ink);border-radius:50%;transform:translateY(-50%)}
+
+/* LADDER */
+.ladder{background:var(--navy-2);border-top:1px solid rgba(255,255,255,.07);padding:30px 0 40px}
+.ladder .lh{color:#9FB2CE;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;text-align:center;margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lstep{background:linear-gradient(180deg,#223048,#1a2535);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:18px 16px;color:#EDF2F9;position:relative;transition:.2s}
+.lstep:hover{transform:translateY(-3px);border-color:rgba(138,175,226,.4)}
+.lstep .n{font-family:var(--mono);font-size:12px;color:var(--accent-ink);font-weight:600}
+.lstep h4{font-size:15px;font-weight:700;margin:8px 0 5px;letter-spacing:-.2px}
+.lstep p{font-size:12.5px;color:#9FB2CE;line-height:1.45}
+.lstep .st{display:inline-block;margin-top:9px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+.st.now{background:var(--good);color:#fff}
+.st.soon{background:rgba(230,186,112,.16);color:#E6BA70;border:1px solid rgba(230,186,112,.3)}
+.lstep .grow{position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:#56688a;font-size:16px;z-index:3}
+.lstep:last-child .grow{display:none}
+
+/* SECTION */
+section.block{padding:70px 0}
+.block:nth-of-type(even){background:linear-gradient(180deg,#fff,#F6F9FC)}
+.khead{max-width:66ch}
+.kstep{display:inline-block;font-family:var(--mono);font-size:12.5px;letter-spacing:1px;color:var(--accent);background:var(--soft);padding:5px 11px;border-radius:7px;font-weight:600}
+.khead h2{font-size:clamp(24px,4vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.4px;margin:16px 0 0}
+.khead p{color:var(--ink2);font-size:17px;margin-top:12px}
+.grid{display:grid;gap:18px;margin-top:34px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--ln2)}
+.card .ic{width:44px;height:44px;border-radius:11px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:14px}
+.card .ic svg{width:23px;height:23px}
+.card h3{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.card p{color:var(--ink2);font-size:14.5px;margin-top:7px}
+.card .arrow{margin-top:14px;color:var(--accent);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:4px 9px;border-radius:6px}
+.tag-live{background:var(--good);color:#fff}
+.tag-soon{background:#FBF2E3;color:var(--warn);border:1px solid #ecd8ad}
+.tag-cat{background:var(--soft);color:var(--accent)}
+.card .toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+
+/* FLAGSHIP */
+.flagship{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);margin-top:34px}
+.flagship .left{padding:38px}
+.flagship .left h3{font-size:26px;font-weight:800;letter-spacing:-.3px;margin:14px 0 0}
+.flagship .left p{color:var(--ink2);margin-top:12px;font-size:15.5px}
+.flagship ul{list-style:none;margin:20px 0 0;display:grid;gap:10px}
+.flagship li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.flagship li svg{width:19px;height:19px;color:var(--good);flex:0 0 auto;margin-top:2px}
+.flagship .actions{margin-top:26px;display:flex;gap:11px;flex-wrap:wrap}
+.btn-dark{background:var(--navy-3);color:#fff}.btn-dark:hover{background:#2a4473}
+.btn-soft{background:var(--soft);color:var(--accent);border-color:var(--ln)}
+.flagship .right{background:linear-gradient(160deg,var(--navy-3),var(--navy));display:flex;align-items:center;justify-content:center;padding:30px;min-height:320px}
+.mock{width:100%;max-width:360px;background:#F7F9FB;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;font-size:11px}
+.mock .mbar{background:var(--navy-3);color:#EDF2F9;padding:11px 14px;font-weight:700;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center}
+.mock .mbar small{color:#9FB2CE;font-weight:500}
+.mock .mkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px}
+.mock .mkpi div{background:#fff;border:1px solid #e3e9f1;border-radius:8px;padding:8px}
+.mock .mkpi .k{color:#8A95A5;font-size:8.5px;text-transform:uppercase;letter-spacing:.4px}
+.mock .mkpi .v{font-family:var(--mono);font-weight:700;font-size:14px;margin-top:3px;color:var(--navy-3)}
+.mock .mkpi .v.bad{color:#B2362E}.mock .mkpi .v.good{color:#1D7549}
+.mock table{width:100%;border-collapse:collapse;font-family:var(--mono)}
+.mock td{padding:6px 14px;border-top:1px solid #eef2f7;text-align:right}
+.mock td:first-child{text-align:left;font-family:var(--sans);color:var(--ink2)}
+.mock tr.tot td{background:#DCE6F3;font-weight:700}
+
+/* SUBGROUP */
+.subgroup{margin-top:30px}
+.subgroup .sgt{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.subgroup .sgt::after{content:"";flex:1;height:1px;background:var(--ln)}
+
+/* COMPARE TABLE */
+.cmp{margin-top:34px;background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.cmp table{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--ln);vertical-align:top;font-size:15px}
+.cmp thead th{background:var(--navy-3);color:#EDF2F9;font-size:13px;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+.cmp thead th:last-child{background:var(--accent)}
+.cmp tbody tr:last-child td{border-bottom:none}
+.cmp td:first-child{font-weight:600;color:var(--ink);width:30%}
+.cmp .vs{color:var(--bad);background:var(--bad-s)}
+.cmp .us{color:var(--ink);background:#F3F8FD}
+.cmp .us b{color:var(--good)}
+@media(max-width:620px){.cmp td:first-child{width:auto}.cmp table,.cmp thead,.cmp tbody,.cmp th,.cmp td,.cmp tr{display:block}.cmp thead{display:none}.cmp td{border-bottom:none;padding:10px 18px}.cmp tr{border-bottom:1px solid var(--ln);padding:8px 0}.cmp td:first-child{padding-top:16px;font-size:16px}.cmp .vs::before{content:"✕ ";color:var(--bad)}.cmp .us::before{content:"✓ ";color:var(--good);font-weight:700}}
+
+/* BAND */
+.band{background:radial-gradient(900px 500px at 15% 0%,#26406b,var(--navy) 60%);color:#EDF2F9;border-radius:22px;padding:48px;margin-top:34px;position:relative;overflow:hidden}
+.band h3{font-size:clamp(22px,3.5vw,30px);font-weight:800;letter-spacing:-.3px;max-width:24ch}
+.band p{color:#B9C4D6;margin-top:14px;max-width:64ch;font-size:16px}
+.band .actions{margin-top:26px}
+
+/* ABOUT (company voice) */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:30px}
+.about .txt p{color:var(--ink2);font-size:16px;margin-bottom:14px}
+.about .txt p strong{color:var(--ink)}
+.about .pts{display:grid;gap:14px;margin-top:6px}
+.about .pt{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.about .pt .ic{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.about .pt .ic svg{width:21px;height:21px}
+.about .pt h4{font-size:15.5px;font-weight:700}
+.about .pt p{color:var(--ink2);font-size:14px;margin-top:3px}
+
+/* NEXT */
+.next-list{margin-top:30px;display:grid;gap:14px}
+.next-item{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:18px 20px}
+.next-item .dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--accent-2);margin-top:6px;box-shadow:0 0 0 4px var(--soft)}
+.next-item h4{font-size:16px;font-weight:700}
+.next-item p{color:var(--ink2);font-size:14.5px;margin-top:4px}
+
+/* CONTACT */
+.contact{background:var(--navy);color:#EDF2F9;padding:64px 0}
+.contact h2{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.4px}
+.contact p{color:#B9C4D6;margin-top:12px;font-size:17px;max-width:58ch}
+.contact .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.clink{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#EDF2F9;padding:13px 18px;border-radius:12px;font-weight:600;font-size:15px;transition:.16s}
+.clink:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+.clink svg{width:19px;height:19px;color:var(--accent-ink)}
+.foot{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:24px;color:#7B8594;font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .g3{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.lstep .grow{display:none}
+  .flagship{grid-template-columns:1fr}.flagship .right{min-height:260px;order:-1}
+  .about{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  body{font-size:15.5px}
+  .nav .links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--navy-2);flex-direction:column;align-items:stretch;padding:10px;gap:2px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav .links.open{display:flex}
+  .nav .links a{padding:12px;font-size:15px}.lang{margin:4px 0 0;align-self:flex-start}
+  .menu-btn{display:block;margin-left:auto}
+  .g2,.g3,.steps{grid-template-columns:1fr}
+  section.block{padding:52px 0}.hero{padding:54px 0 58px}
+  .band,.flagship .left{padding:28px}.flagship{border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo-square.png" alt="TechFlow"> TECHFLOW</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nv').classList.toggle('open')">☰</button>
+    <div class="links" id="nv">
+      <a href="#ecosystem" data-i18n="nav.eco">Ecosystem</a>
+      <a href="#now" data-i18n="nav.now">Available now</a>
+      <a href="#tools" data-i18n="nav.tools">Tools</a>
+      <a href="#apps" data-i18n="nav.apps">Apps</a>
+      <a href="#compare" data-i18n="nav.cmp">Why us</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a class="cta" href="#contact" data-i18n="nav.contact">Get in touch</a>
+      <span class="lang"><button data-lang="en" class="on">EN</button><button data-lang="ro">RO</button></span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="hero.eyebrow">An ecosystem of digital tools for construction</span>
+    <h1 data-i18n="hero.h1">Software the construction industry <span class="hl" data-i18n="hero.h1b">actually needs.</span></h1>
+    <p class="lede" data-i18n="hero.lede">From a spreadsheet that keeps your project's money under control, to buy-once calculators, to standalone apps, all the way to custom systems that run an entire business. One ecosystem, built by people who lived the chaos on real construction sites.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#ecosystem" data-i18n="hero.cta1">See the whole ecosystem →</a>
+      <a class="btn btn-ghost" href="#compare" data-i18n="hero.cta2">Why not just spreadsheets?</a>
+    </div>
+    <div class="trust">
+      <div class="t"><div class="n">1</div><div class="l" data-i18n="hero.k1">tool live today</div></div>
+      <div class="t"><div class="n">5</div><div class="l" data-i18n="hero.k2">product tiers in the ecosystem</div></div>
+      <div class="t"><div class="n">100%</div><div class="l" data-i18n="hero.k3">built for construction</div></div>
+    </div>
+    <div class="tagline"><span>BUILD</span><span>FLOW</span><span>GROW</span></div>
+  </div>
+</header>
+
+<section class="ladder" id="ecosystem">
+  <div class="wrap">
+    <div class="lh" data-i18n="lad.h">The ladder — from a single tool to your whole business</div>
+    <div class="steps">
+      <a class="lstep" href="#now"><div class="n">01</div><h4 data-i18n="lad.1t">Spreadsheets</h4><p data-i18n="lad.1p">Excel & Sheets packs that run your project's numbers.</p><span class="st now" data-i18n="st.now">Available now</span><span class="grow">→</span></a>
+      <a class="lstep" href="#tools"><div class="n">02</div><h4 data-i18n="lad.2t">Buy-once tools</h4><p data-i18n="lad.2p">Single-file calculators & dashboards you own forever.</p><span class="st soon" data-i18n="st.prog">In progress</span><span class="grow">→</span></a>
+      <a class="lstep" href="#apps"><div class="n">03</div><h4 data-i18n="lad.3t">Standalone apps</h4><p data-i18n="lad.3p">Complete apps that cover a whole domain, end to end.</p><span class="st soon" data-i18n="st.build">Building</span><span class="grow">→</span></a>
+      <a class="lstep" href="#modules"><div class="n">04</div><h4 data-i18n="lad.4t">Management modules</h4><p data-i18n="lad.4p">Gantt, schedules, balance line — each one its own app.</p><span class="st soon" data-i18n="st.build">Building</span><span class="grow">→</span></a>
+      <a class="lstep" href="#custom"><div class="n">05</div><h4 data-i18n="lad.5t">Custom systems</h4><p data-i18n="lad.5p">A full system built around how your business runs.</p><span class="st soon" data-i18n="st.req">On request</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="now">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="now.step">01 · AVAILABLE NOW</span>
+      <h2 data-i18n="now.h">The first piece is already here.</h2>
+      <p data-i18n="now.p">Every ecosystem starts somewhere. Ours starts with the tool construction teams need most: one file that tells you exactly where a project's money stands. No expensive software, no subscription — you own it.</p>
+    </div>
+    <div class="flagship reveal">
+      <div class="left">
+        <span class="tag tag-live" data-i18n="now.badge">● Available now</span>
+        <h3>Project Money Tracker</h3>
+        <p data-i18n="now.lead">The financial dashboard of a construction project, in a single file. Budget, funding, sales, invoices and a payment schedule — all linked, all calculated.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="now.b1">See instantly what's still owed and what profit is left</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="now.b2">Exchange rates, VAT and due dates handled for you</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="now.b3">Works in both Excel and Google Sheets</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="now.b4">Buy it once. Use it on as many projects as you want.</span></li>
+        </ul>
+        <div class="actions">
+          <!-- LINK: when the store is live, point href to the product page and change the key st.join to "Get it →" -->
+          <a class="btn btn-dark" href="#contact" data-buy="pmt" data-i18n="now.join">Join the waitlist →</a>
+          <a class="btn btn-soft" href="#contact" data-i18n="now.preview">Ask for a preview</a>
+        </div>
+      </div>
+      <div class="right">
+        <div class="mock" aria-hidden="true">
+          <div class="mbar">Project Money Tracker <small>EUR</small></div>
+          <div class="mkpi">
+            <div><div class="k" data-i18n="mock.topay">To pay</div><div class="v">224,400</div></div>
+            <div><div class="k" data-i18n="mock.profit">Profit</div><div class="v good">+38,000</div></div>
+            <div><div class="k" data-i18n="mock.missing">Missing</div><div class="v bad">24,400</div></div>
+          </div>
+          <table>
+            <tr><td data-i18n="mock.budget">Total budget</td><td>1,240,000</td></tr>
+            <tr><td data-i18n="mock.paid">Paid</td><td>1,015,600</td></tr>
+            <tr><td data-i18n="mock.inv">Invoices issued</td><td>8</td></tr>
+            <tr class="tot"><td data-i18n="mock.left">Left to pay</td><td>224,400</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tools">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="tool.step">02 · BUY-ONCE TOOLS</span>
+      <h2 data-i18n="tool.h">Calculators and dashboards you take with you.</h2>
+      <p data-i18n="tool.p">One file that runs in any browser. No install, no account, no internet once you have it. Open it and work. The spreadsheet pack was the first — a whole family is on the way.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><span class="tag tag-live" data-i18n="tool.c1tag">Live</span></div>
+        <h3>Project Money Tracker</h3>
+        <p data-i18n="tool.c1p">A project's money, calculated automatically. The flagship, available now.</p>
+        <span class="arrow" data-i18n="tool.c1a">See it above ↑</span>
+      </div>
+      <div class="card reveal">
+        <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h16M8 15l3-4 2 2 4-6"/></svg></div><span class="tag tag-soon" data-i18n="st.coming">Coming</span></div>
+        <h3 data-i18n="tool.c2t">Quick estimate calculator</h3>
+        <p data-i18n="tool.c2p">Quantities × unit prices → an estimate and a quote, in one screen.</p>
+        <span class="arrow" data-i18n="st.prog">In progress</span>
+      </div>
+      <div class="card reveal">
+        <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div><span class="tag tag-soon" data-i18n="st.coming">Coming</span></div>
+        <h3 data-i18n="tool.c3t">On-plan measurements</h3>
+        <p data-i18n="tool.c3p">Areas, perimeters and volumes off a drawing, without hand errors.</p>
+        <span class="arrow" data-i18n="st.prog">In progress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="apps">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="app.step">03 · STANDALONE APPS</span>
+      <h2 data-i18n="app.h">Complete apps for an entire domain.</h2>
+      <p data-i18n="app.p">The step beyond a single tool: an app that covers a domain end to end. We started with construction — because that's where the chaos was lived first-hand. Other domains follow.</p>
+    </div>
+    <div class="subgroup reveal">
+      <div class="sgt" data-i18n="app.g1">Construction · where we're at home</div>
+      <div class="grid g3">
+        <div class="card">
+          <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><span class="tag tag-soon" data-i18n="st.build">Building</span></div>
+          <h3 data-i18n="app.a1t">Project management</h3>
+          <p data-i18n="app.a1p">One place for budget, progress claims, payments and documents — all linked.</p>
+        </div>
+        <div class="card">
+          <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span class="tag tag-soon" data-i18n="st.build">Building</span></div>
+          <h3 data-i18n="app.a2t">Estimating & quantities</h3>
+          <p data-i18n="app.a2p">From the bill of quantities to the quote you send the client, in one controlled flow.</p>
+        </div>
+        <div class="card">
+          <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></div><span class="tag tag-soon" data-i18n="st.build">Building</span></div>
+          <h3 data-i18n="app.a3t">Real estate development</h3>
+          <p data-i18n="app.a3p">Feasibility, cash flow and profit on a development project, from one screen.</p>
+        </div>
+      </div>
+    </div>
+    <div class="subgroup reveal">
+      <div class="sgt" data-i18n="app.g2">Other domains · next</div>
+      <div class="grid g3">
+        <div class="card">
+          <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></div><span class="tag tag-cat" data-i18n="st.cat">Category</span></div>
+          <h3 data-i18n="app.b1t">Pick a domain</h3>
+          <p data-i18n="app.b1p">Same rigor, a different field. The model repeats anywhere operational chaos lives.</p>
+        </div>
+        <div class="card">
+          <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20"/></svg></div><span class="tag tag-cat" data-i18n="st.cat">Category</span></div>
+          <h3 data-i18n="app.b2t">Tell us what hurts</h3>
+          <p data-i18n="app.b2p">The next domain is chosen by who needs it most. It could be yours.</p>
+        </div>
+        <div class="card">
+          <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v4M3 5h4M6 17v4M4 19h4M13 3l2.5 6.5L22 12l-6.5 2.5L13 21l-2.5-6.5L4 12l6.5-2.5z"/></svg></div><span class="tag tag-cat" data-i18n="st.cat">Category</span></div>
+          <h3 data-i18n="app.b3t">Built to order</h3>
+          <p data-i18n="app.b3p">A new domain becomes a new app. The map is the same; the content is yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="modules">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="mod.step">04 · MANAGEMENT MODULES</span>
+      <h2 data-i18n="mod.h">Every way to run a site — its own app.</h2>
+      <p data-i18n="mod.p">Gantt, execution schedules, line of balance, Last Planner. We don't bury them in a menu: each method is a dedicated app, done properly, that you pick up separately when you need it.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h10M3 10h14M3 15h7M3 20h12"/></svg></div><span class="tag tag-soon" data-i18n="st.module">Module</span></div>
+        <h3 data-i18n="mod.m1t">Gantt chart</h3>
+        <p data-i18n="mod.m1p">Activities, durations, dependencies and the critical path — the chart that tells you if you're on schedule.</p>
+      </div>
+      <div class="card reveal">
+        <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20L9 8l4 6 4-10 4 16"/></svg></div><span class="tag tag-soon" data-i18n="st.module">Module</span></div>
+        <h3 data-i18n="mod.m2t">Line of balance</h3>
+        <p data-i18n="mod.m2p">For repetitive work: see each crew's pace and where they'll collide.</p>
+      </div>
+      <div class="card reveal">
+        <div class="toprow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div><span class="tag tag-soon" data-i18n="st.module">Module</span></div>
+        <h3 data-i18n="mod.m3t">Last Planner</h3>
+        <p data-i18n="mod.m3p">The weekly planning that keeps crews' promises, not just the theoretical schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="compare">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="cmp.step">WHY TECHFLOW</span>
+      <h2 data-i18n="cmp.h">The usual way vs. TechFlow.</h2>
+      <p data-i18n="cmp.p">We'll be honest about where we fit. Here's how our tools compare to the two things construction teams actually use today: tangled spreadsheets, or heavy software built for someone else's industry.</p>
+    </div>
+    <div class="cmp reveal">
+      <table>
+        <thead><tr><th data-i18n="cmp.c0"></th><th data-i18n="cmp.c1">Generic software / scattered spreadsheets</th><th data-i18n="cmp.c2">TechFlow</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="cmp.r1">Built for construction</td><td class="vs" data-i18n="cmp.r1a">Generic, or an industry it wasn't made for</td><td class="us" data-i18n="cmp.r1b"><b>Yes</b> — every tool is shaped by real site work</td></tr>
+          <tr><td data-i18n="cmp.r2">Cost</td><td class="vs" data-i18n="cmp.r2a">Monthly subscription, forever</td><td class="us" data-i18n="cmp.r2b"><b>Buy once</b>, use it forever (tools & packs)</td></tr>
+          <tr><td data-i18n="cmp.r3">Ownership</td><td class="vs" data-i18n="cmp.r3a">Your data lives on someone else's server</td><td class="us" data-i18n="cmp.r3b"><b>It's yours</b> — a file you keep and control</td></tr>
+          <tr><td data-i18n="cmp.r4">Learning curve</td><td class="vs" data-i18n="cmp.r4a">Weeks of setup and training</td><td class="us" data-i18n="cmp.r4b"><b>Open and work</b> — it speaks your language</td></tr>
+          <tr><td data-i18n="cmp.r5">Grows with you</td><td class="vs" data-i18n="cmp.r5a">One product, take it or leave it</td><td class="us" data-i18n="cmp.r5b"><b>A ladder</b> — from a file to a custom system</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="custom">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="cust.step">05 · THE TOP · CUSTOM SYSTEMS</span>
+      <h2 data-i18n="cust.h">Your business ecosystem, built to measure.</h2>
+    </div>
+    <div class="band reveal">
+      <h3 data-i18n="cust.bh">When off-the-shelf tools aren't enough, we build the system that runs your company.</h3>
+      <p data-i18n="cust.bp">Quotes, projects, people, money and documents tied into one system that works the way you work — not the way bought-off-the-shelf software forces you to. This isn't a "buy" button. It's a conversation about what hurts, and a system built around you.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact" data-i18n="cust.cta">Let's talk about your system →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="ab.step">ABOUT TECHFLOW</span>
+      <h2 data-i18n="ab.h">Built by people who ran real construction sites.</h2>
+    </div>
+    <div class="about reveal">
+      <div class="txt">
+        <p data-i18n="ab.p1"><strong>TechFlow isn't a software company that discovered construction.</strong> It's the other way around — construction people who got tired of the operational chaos and decided to build the tools the industry never got.</p>
+        <p data-i18n="ab.p2">We've been on site. We've chased payments, reconciled budgets by hand, and watched good projects lose money in the gaps between spreadsheets. That's the experience we turn into software — tools that speak the language of architects, engineers and project managers, because that's who builds them.</p>
+      </div>
+      <div class="pts">
+        <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></svg></div><div><h4 data-i18n="ab.q1t">Construction, end to end</h4><p data-i18n="ab.q1p">From design to the site — we know how a project really runs.</p></div></div>
+        <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><div><h4 data-i18n="ab.q2t">Systems thinking</h4><p data-i18n="ab.q2p">We see how the problems connect, and build systems that hold.</p></div></div>
+        <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div><div><h4 data-i18n="ab.q3t">Technical ↔ digital bridge</h4><p data-i18n="ab.q3p">We turn hard-won field experience into software anyone can use.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="next">
+  <div class="wrap">
+    <div class="khead reveal">
+      <span class="kstep" data-i18n="nx.step">07 · WHAT WE'RE BUILDING NEXT</span>
+      <h2 data-i18n="nx.h">What's next.</h2>
+      <p data-i18n="nx.p">We build in the open. Here's what we're working on — the order can shift based on what you ask for.</p>
+    </div>
+    <div class="next-list reveal">
+      <div class="next-item"><span class="dot"></span><div><h4 data-i18n="nx.1t">The buy-once calculator family</h4><p data-i18n="nx.1p">Quick estimates, on-plan measurements and more single-file tools, following the spreadsheet pack.</p></div></div>
+      <div class="next-item"><span class="dot"></span><div><h4 data-i18n="nx.2t">The first management modules as standalone apps</h4><p data-i18n="nx.2p">Gantt and execution schedules, each built to stand on its own.</p></div></div>
+      <div class="next-item"><span class="dot"></span><div><h4 data-i18n="nx.3t">The end-to-end construction app</h4><p data-i18n="nx.3p">The domain we know best, covered from quote to progress claim.</p></div></div>
+      <div class="next-item"><span class="dot"></span><div><h4 data-i18n="nx.4t">The first custom ecosystem for a real company</h4><p data-i18n="nx.4p">Proof the model works beyond tools: a system built around a business.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 data-i18n="ct.h">Stay in the loop.</h2>
+    <p data-i18n="ct.p">Tell us what you're building and where it hurts. We'll point you to the right tools and let you know when the next piece ships.</p>
+    <div class="links">
+      <a class="clink" href="mailto:adrian@techflowtm.ro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> adrian@techflowtm.ro</a>
+      <!-- LINK: fill in the real URLs when the store/profile are live -->
+      <a class="clink" href="#" data-link="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12l2 7-8 13L4 9z"/></svg> <span data-i18n="ct.store">The store</span></a>
+      <a class="clink" href="#" data-link="linkedin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4"/></svg> LinkedIn</a>
+    </div>
+    <div class="foot">
+      <span data-i18n="ct.foot">© <span id="yr"></span> TechFlow™ · Timișoara, Romania · BUILD. FLOW. GROW.</span>
+      <span>techflowtm.ro</span>
+    </div>
+  </div>
+</section>
+
+<script>
+const I18N={
+ en:{},
+ ro:{
+  "nav.eco":"Ecosistem","nav.now":"Disponibil acum","nav.tools":"Unelte","nav.apps":"Aplicații","nav.cmp":"De ce noi","nav.about":"Despre","nav.contact":"Contactează-ne",
+  "hero.eyebrow":"Un ecosistem de unelte digitale pentru construcții",
+  "hero.h1":"Software de care industria construcțiilor <span class=\"hl\">chiar are nevoie.</span>","hero.h1b":"chiar are nevoie.",
+  "hero.lede":"De la un fișier care îți ține banii proiectului sub control, la calculatoare pe care le cumperi o dată, la aplicații de sine stătătoare, până la sisteme custom care conduc un business întreg. Un singur ecosistem, construit de oameni care au trăit haosul pe șantiere reale.",
+  "hero.cta1":"Vezi tot ecosistemul →","hero.cta2":"De ce nu doar Excel?",
+  "hero.k1":"unealtă disponibilă azi","hero.k2":"trepte de produs în ecosistem","hero.k3":"făcut pentru construcții",
+  "lad.h":"Scara — de la o unealtă la tot business-ul tău",
+  "lad.1t":"Pachete Excel","lad.1p":"Pachete Excel & Sheets care îți calculează cifrele proiectului.",
+  "lad.2t":"Unelte „cumperi o dată”","lad.2p":"Calculatoare și dashboard-uri single-file, ale tale pentru totdeauna.",
+  "lad.3t":"Aplicații de sine stătătoare","lad.3p":"Aplicații complete care acoperă un domeniu cap-coadă.",
+  "lad.4t":"Module de management","lad.4p":"Gantt, grafice, linia de balanță — fiecare, o aplicație.",
+  "lad.5t":"Sisteme custom","lad.5p":"Un sistem întreg, construit în jurul felului în care lucrezi.",
+  "st.now":"Disponibil acum","st.prog":"În lucru","st.build":"Se construiește","st.req":"La cerere","st.coming":"Pe drum","st.cat":"Categorie","st.module":"Modul",
+  "now.step":"01 · DISPONIBIL ACUM","now.h":"Prima piesă e deja aici.",
+  "now.p":"Orice ecosistem începe de undeva. Al nostru începe cu unealta de care echipele de construcții au cea mai mare nevoie: un fișier care îți spune exact unde stau banii proiectului. Fără programe scumpe, fără abonament — e al tău.",
+  "now.badge":"● Disponibil acum",
+  "now.lead":"Dashboard-ul financiar al unui proiect de construcții, într-un singur fișier. Buget, finanțări, vânzări, facturi și calendar de plăți — toate legate, toate calculate.",
+  "now.b1":"Vezi instant cât mai ai de plătit și cât profit rămâne","now.b2":"Cursuri valutare, TVA și scadențe calculate pentru tine","now.b3":"Funcționează în Excel și în Google Sheets","now.b4":"Îl cumperi o dată. Îl folosești pe oricâte proiecte.",
+  "now.join":"Pune-mă pe listă →","now.preview":"Cere o previzualizare",
+  "mock.topay":"De plătit","mock.profit":"Profit","mock.missing":"Lipsă","mock.budget":"Buget total","mock.paid":"Plătit","mock.inv":"Facturi emise","mock.left":"Rest de plată",
+  "tool.step":"02 · UNELTE „CUMPERI O DATĂ”","tool.h":"Calculatoare și dashboard-uri de luat cu tine.",
+  "tool.p":"Un singur fișier care rulează în orice browser. Fără instalare, fără cont, fără internet după ce îl ai. Îl deschizi și lucrezi. Pachetul Excel a fost primul — o familie întreagă e pe drum.",
+  "tool.c1tag":"Live","tool.c1p":"Banii proiectului, calculați automat. Produsul-fanion, disponibil acum.","tool.c1a":"Vezi mai sus ↑",
+  "tool.c2t":"Calculator deviz rapid","tool.c2p":"Cantități × prețuri unitare → deviz și ofertă, într-un ecran.",
+  "tool.c3t":"Măsurători pe plan","tool.c3p":"Suprafețe, perimetre și volume dintr-un plan, fără erori de mână.",
+  "app.step":"03 · APLICAȚII DE SINE STĂTĂTOARE","app.h":"Aplicații complete pentru un domeniu întreg.",
+  "app.p":"Pasul de după o unealtă: o aplicație care acoperă un domeniu cap-coadă. Am început cu construcțiile — pentru că acolo s-a trăit haosul pe pielea noastră. Urmează și alte domenii.",
+  "app.g1":"Construcții · unde suntem acasă","app.g2":"Alte domenii · urmează",
+  "app.a1t":"Managementul proiectului","app.a1p":"Un loc pentru buget, situații de lucrări, plăți și documente — toate legate.",
+  "app.a2t":"Ofertare & cantități","app.a2p":"De la lista de cantități la oferta trimisă clientului, într-un flux controlat.",
+  "app.a3t":"Dezvoltare imobiliară","app.a3p":"Fezabilitate, cashflow și profit pe un proiect de dezvoltare, dintr-un ecran.",
+  "app.b1t":"Alege domeniul","app.b1p":"Aceeași rigoare, un alt domeniu. Modelul se repetă oriunde e haos operațional.",
+  "app.b2t":"Spune-ne ce te doare","app.b2p":"Domeniul următor îl alegem după cine are cea mai mare nevoie. Poate fi al tău.",
+  "app.b3t":"Construit la comandă","app.b3p":"Un domeniu nou devine o aplicație nouă. Harta e aceeași; conținutul, al tău.",
+  "mod.step":"04 · MODULE DE MANAGEMENT","mod.h":"Fiecare mod de a conduce un șantier — o aplicație.",
+  "mod.p":"Gantt, grafice de execuție, linia de balanță, Last Planner. Nu le îngropăm într-un meniu: fiecare metodă e o aplicație dedicată, făcută ca lumea, pe care o iei separat când ai nevoie.",
+  "mod.m1t":"Grafic Gantt","mod.m1p":"Activități, durate, dependențe și drumul critic — graficul care-ți spune dacă ești în grafic.",
+  "mod.m2t":"Linia de balanță","mod.m2p":"Pentru lucrări repetitive: vezi ritmul echipelor și unde se vor ciocni.",
+  "mod.m3t":"Last Planner","mod.m3p":"Planificarea săptămânală care ține promisiunile echipelor, nu doar graficul teoretic.",
+  "cmp.step":"DE CE TECHFLOW","cmp.h":"Cum se face de obicei vs. TechFlow.",
+  "cmp.p":"Suntem cinstiți cu privire la unde ne potrivim. Iată cum stau uneltele noastre față de ce folosesc echipele de construcții azi: Excel-uri încâlcite, sau programe grele făcute pentru altă industrie.",
+  "cmp.c1":"Programe generice / Excel-uri împrăștiate","cmp.c2":"TechFlow",
+  "cmp.r1":"Făcut pentru construcții","cmp.r1a":"Generic, sau o industrie pentru care n-a fost făcut","cmp.r1b":"<b>Da</b> — fiecare unealtă e modelată din lucru real pe șantier",
+  "cmp.r2":"Cost","cmp.r2a":"Abonament lunar, pe vecie","cmp.r2b":"<b>Cumperi o dată</b>, folosești pe vecie (unelte & pachete)",
+  "cmp.r3":"Proprietate","cmp.r3a":"Datele tale stau pe serverul altcuiva","cmp.r3b":"<b>Sunt ale tale</b> — un fișier pe care-l ții și-l controlezi",
+  "cmp.r4":"Curba de învățare","cmp.r4a":"Săptămâni de setup și training","cmp.r4b":"<b>Deschizi și lucrezi</b> — vorbește limba ta",
+  "cmp.r5":"Crește cu tine","cmp.r5a":"Un singur produs, îl iei sau îl lași","cmp.r5b":"<b>O scară</b> — de la un fișier la un sistem custom",
+  "cust.step":"05 · VÂRFUL · SISTEME CUSTOM","cust.h":"Ecosistemul tău de business, construit pe măsură.",
+  "cust.bh":"Când uneltele gata nu mai ajung, construim sistemul care îți conduce firma.",
+  "cust.bp":"Oferte, proiecte, oameni, bani și documente legate într-un singur sistem care funcționează cum lucrezi tu — nu cum te obligă un software cumpărat de-a gata. Aici nu e un buton de „cumpără”. E o discuție despre ce te doare și un sistem construit în jurul tău.",
+  "cust.cta":"Hai să vorbim despre sistemul tău →",
+  "ab.step":"DESPRE TECHFLOW","ab.h":"Construit de oameni care au condus șantiere reale.",
+  "ab.p1":"<strong>TechFlow nu e o firmă de software care a descoperit construcțiile.</strong> E invers — oameni din construcții care s-au săturat de haosul operațional și au decis să construiască uneltele pe care industria nu le-a avut niciodată.",
+  "ab.p2":"Am fost pe șantier. Am fugărit plăți, am reconciliat bugete de mână și am văzut proiecte bune pierzând bani în golurile dintre Excel-uri. Experiența asta o transformăm în software — unelte care vorbesc limba arhitecților, inginerilor și managerilor de proiect, pentru că ei le construiesc.",
+  "ab.q1t":"Construcții, cap-coadă","ab.q1p":"De la proiect la șantier — știm cum merge un proiect cu adevărat.",
+  "ab.q2t":"Gândire sistemică","ab.q2p":"Vedem cum se leagă problemele și construim sisteme care țin.",
+  "ab.q3t":"Punte tehnic ↔ digital","ab.q3p":"Transformăm experiența din teren în software pe care-l poate folosi oricine.",
+  "nx.step":"07 · CE CONSTRUIM ÎN CONTINUARE","nx.h":"Ce urmează.",
+  "nx.p":"Construim în văzul tuturor. Iată pe ce lucrăm — ordinea se poate schimba după ce ne cereți voi.",
+  "nx.1t":"Familia de calculatoare „cumperi o dată”","nx.1p":"Deviz rapid, măsurători pe plan și alte unelte single-file, în continuarea pachetului Excel.",
+  "nx.2t":"Primele module de management ca aplicații dedicate","nx.2p":"Gantt și grafice de execuție, fiecare făcut să stea singur în picioare.",
+  "nx.3t":"Aplicația de construcții cap-coadă","nx.3p":"Domeniul pe care-l cunoaștem cel mai bine, acoperit de la ofertă la situație de lucrări.",
+  "nx.4t":"Primul ecosistem custom pentru o firmă reală","nx.4p":"Dovada că modelul funcționează dincolo de unelte: un sistem construit în jurul unui business.",
+  "ct.h":"Rămâi pe fir.","ct.p":"Spune-ne ce construiești și unde te doare. Îți arătăm uneltele potrivite și te anunțăm când apare piesa următoare.",
+  "ct.store":"Magazinul","ct.foot":"© <span id=\"yr\"></span> TechFlow™ · Timișoara, România · BUILD. FLOW. GROW."
+ }
+};
+// snapshot EN originals as default dictionary
+document.querySelectorAll('[data-i18n]').forEach(el=>{I18N.en[el.getAttribute('data-i18n')]=el.innerHTML;});
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n'); const v=I18N[l][k];
+    if(v!==undefined) el.innerHTML=v;
+  });
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  const y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+  try{localStorage.setItem('tf_lang',l);}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+document.querySelectorAll('#nv a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nv').classList.remove('open')));
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+let saved='en'; try{saved=localStorage.getItem('tf_lang')||'en';}catch(e){}
+setLang(saved);
+</script>
+</body>
+</html>
